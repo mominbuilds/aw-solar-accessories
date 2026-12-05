@@ -10,7 +10,7 @@ A Django-based business management system developed for AW Solar Accessories. Th
 - Customer records and customer details.
 - Supplier management.
 
-### Quotations and Billing
+### Billing and Sales
 - Create, edit, and manage quotations.
 - Update quotation statuses.
 - Convert quotations into bills.
@@ -72,14 +72,14 @@ AW-Solar-Accessories/
 
 ![AW Solar Accessories Dashboard](static/project-screenshots/solar-dashboard.png)
 
-### Quotations and Billing
+### Billing and Sales
 
-| Quotation Print Preview | Bill Print Preview |
+| Bill Print Preview | Sales History Print Preview |
 |---|---|
-| ![Quotation](static/project-screenshots/solar-quotation.png) | ![Bill](static/project-screenshots/solar-bill.png) |
+| ![Bill Print Preview](static/project-screenshots/solar-quotation.png) | ![Sales History Print Preview](static/project-screenshots/solar-bill.png) |
 
-### Sales and Reporting
+### Reports and Quotations
 
-| Sales History | Sales Report |
+| Sales Report | Quotation Print Preview |
 |---|---|
-| ![Sales History](static/project-screenshots/solar-sales-history.png) | ![Sales Report](static/project-screenshots/solar-sales-report.png) |
+| ![Sales Report](static/project-screenshots/solar-sales-history.png) | ![Quotation Print Preview](static/project-screenshots/solar-sales-report.png) |
