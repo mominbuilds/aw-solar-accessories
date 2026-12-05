@@ -65,3 +65,21 @@ AW-Solar-Accessories/
 |-- .env.example
 |-- .gitignore
 ```
+
+## Application Screenshots
+
+### Main Dashboard
+
+![AW Solar Accessories Dashboard](static/project-screenshots/solar-dashboard.png)
+
+### Quotations and Billing
+
+| Quotation Print Preview | Bill Print Preview |
+|---|---|
+| ![Quotation](static/project-screenshots/solar-quotation.png) | ![Bill](static/project-screenshots/solar-bill.png) |
+
+### Sales and Reporting
+
+| Sales History | Sales Report |
+|---|---|
+| ![Sales History](static/project-screenshots/solar-sales-history.png) | ![Sales Report](static/project-screenshots/solar-sales-report.png) |
