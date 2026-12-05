@@ -1,0 +1,245 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ quotation.number }} | AW Solar Accessories{% endblock %}
+{% block header_title %}Quotation Details{% endblock %}
+
+{% block content %}
+
+<div class="page-heading no-print">
+    <div>
+        <h1>Quotation {{ quotation.number }}</h1>
+        <p>View, manage and print this customer quotation.</p>
+    </div>
+    <div class="aw-actions">
+        <a href="{% url 'quotation_list' %}" class="btn btn-secondary">Back to Quotations</a>
+        {% if quotation.status != "CONVERTED" and quotation.status != "REJECTED" and quotation.status != "EXPIRED" %}
+        <a href="{% url 'quotation_edit' quotation.pk %}" class="btn btn-primary">Edit Quotation</a>
+        {% endif %}
+        <button type="button" onclick="window.print()" class="btn btn-primary">Print Quotation</button>
+    </div>
+</div>
+
+<div class="card no-print aw-status-panel">
+    <div class="aw-actions">
+        <div>
+            <strong>Current Status:</strong>
+            {% if quotation.status == "ACCEPTED" %}
+                <span class="badge badge-success">Accepted</span>
+            {% elif quotation.status == "REJECTED" %}
+                <span class="badge badge-danger">Rejected</span>
+            {% elif quotation.status == "CONVERTED" %}
+                <span class="badge badge-success">Converted to Bill</span>
+            {% elif quotation.status == "EXPIRED" %}
+                <span class="badge badge-danger">Expired</span>
+            {% elif quotation.status == "SENT" %}
+                <span class="badge badge-warning">Sent</span>
+            {% else %}
+                <span class="badge badge-secondary">Draft</span>
+            {% endif %}
+        </div>
+
+        {% if quotation.status != "CONVERTED" and quotation.status != "REJECTED" and quotation.status != "EXPIRED" %}
+        <div class="aw-actions">
+            <form method="POST" action="{% url 'quotation_status_update' quotation.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="status" value="SENT">
+                <button type="submit" class="btn btn-secondary">Mark as Sent</button>
+            </form>
+
+            <form method="POST" action="{% url 'quotation_status_update' quotation.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="status" value="ACCEPTED">
+                <button type="submit" class="btn btn-primary">Mark as Accepted</button>
+            </form>
+
+            <form method="POST" action="{% url 'quotation_status_update' quotation.pk %}"
+                  onsubmit="return confirm('Are you sure you want to reject this quotation?');">
+                {% csrf_token %}
+                <input type="hidden" name="status" value="REJECTED">
+                <button type="submit" class="btn btn-danger">Reject Quotation</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if quotation.status == "ACCEPTED" %}
+    <div class="aw-convert-panel">
+        <form method="POST" action="{% url 'quotation_convert' quotation.pk %}"
+              onsubmit="return confirm('Convert this accepted quotation into a draft bill?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Convert to Bill</button>
+        </form>
+        <small>Conversion creates a draft bill. It does not record a sale until the bill is completed.</small>
+    </div>
+    {% elif quotation.status == "CONVERTED" and quotation.converted_bill %}
+    <div class="aw-convert-panel">
+        <strong>Converted Bill:</strong>
+        <a href="{% url 'bill_detail' quotation.converted_bill.pk %}">
+            {{ quotation.converted_bill.number }}
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- PRINTABLE QUOTATION -->
+<div class="print-document aw-document aw-quotation-document">
+
+    <header class="aw-company-header">
+        <div class="aw-brand">
+            <div class="aw-brand-mark">AW</div>
+            <div class="aw-brand-text">
+                <div class="aw-company-name">AW SOLAR <span>ACCESSORIES</span></div>
+                <div class="aw-tagline">Powering a Brighter Tomorrow</div>
+            </div>
+        </div>
+
+        <div class="aw-company-address">
+            Main Solar Market, Opposite Malik Hotel,<br>
+            Hussain Agahi, Multan.
+        </div>
+
+        <div class="aw-contact-row">
+            <div class="aw-contact-box">
+                <strong>CEO</strong>
+                Akhtar Hassan Niazi
+                <span>0306-2820306</span>
+            </div>
+            <div class="aw-contact-box">
+                <strong>Manager</strong>
+                Muzamil Niazi
+                <span>0304-3755964</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="aw-document-heading">
+        <span>PRICE QUOTATION</span>
+    </div>
+
+    <section class="aw-information">
+        <div class="aw-info-column">
+            <div class="aw-info-label">CUSTOMER DETAILS</div>
+            <div class="aw-info-line">
+                <strong>Customer:</strong>
+                <span>{{ quotation.customer_name|default:"Walk-in Customer" }}</span>
+            </div>
+            <div class="aw-info-line">
+                <strong>Contact:</strong>
+                <span>{{ quotation.customer_phone|default:"—" }}</span>
+            </div>
+            {% if quotation.customer_address %}
+            <div class="aw-info-line">
+                <strong>Address:</strong>
+                <span>{{ quotation.customer_address|linebreaksbr }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="aw-info-column">
+            <div class="aw-info-label">QUOTATION DETAILS</div>
+            <div class="aw-info-line">
+                <strong>Quotation No:</strong>
+                <span>{{ quotation.number }}</span>
+            </div>
+            <div class="aw-info-line">
+                <strong>Date:</strong>
+                <span>{{ quotation.quotation_date|date:"d M Y" }}</span>
+            </div>
+            <div class="aw-info-line">
+                <strong>Valid Until:</strong>
+                <span>{{ quotation.valid_until|date:"d M Y"|default:"Not specified" }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="aw-items-section">
+        <table class="aw-items-table">
+            <thead>
+                <tr>
+                    <th class="aw-number-col">#</th>
+                    <th>PRODUCT / DESCRIPTION</th>
+                    <th class="aw-qty-col">QUANTITY</th>
+                    <th class="aw-price-col">UNIT PRICE</th>
+                    <th class="aw-amount-col">AMOUNT</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td class="aw-center">{{ forloop.counter }}</td>
+                    <td>
+                        <strong>{{ item.product_name }}</strong>
+                        {% if item.sku %}
+                        <span class="aw-item-sub">SKU: {{ item.sku }}</span>
+                        {% endif %}
+                        {% if item.description %}
+                        <span class="aw-item-sub">{{ item.description }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="aw-center">{{ item.quantity|floatformat:2 }}</td>
+                    <td class="aw-money">Rs. {{ item.unit_price|floatformat:2 }}</td>
+                    <td class="aw-money aw-item-total">Rs. {{ item.line_total|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="aw-empty-row">No quotation items available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="aw-bottom-section">
+        <div class="aw-notes">
+            <div class="aw-section-heading">IMPORTANT NOTE</div>
+            <ul>
+                <li>Prices are estimated and subject to confirmation.</li>
+                <li>Final prices may vary depending on brand and market conditions.</li>
+                <li>This quotation is valid until the date mentioned above.</li>
+            </ul>
+
+            {% if quotation.notes %}
+            <div class="aw-extra-notes">
+                <strong>Additional Notes:</strong><br>
+                {{ quotation.notes|linebreaksbr }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="aw-totals">
+            <div class="aw-total-row">
+                <span>Sub Total</span>
+                <strong>Rs. {{ quotation.subtotal|floatformat:2 }}</strong>
+            </div>
+            <div class="aw-total-row">
+                <span>Discount</span>
+                <strong>Rs. {{ quotation.discount_amount|floatformat:2 }}</strong>
+            </div>
+            <div class="aw-total-row">
+                <span>Tax / Duties</span>
+                <strong>Rs. {{ quotation.tax_amount|floatformat:2 }}</strong>
+            </div>
+            <div class="aw-total-row aw-grand-total">
+                <span>TOTAL AMOUNT</span>
+                <strong>Rs. {{ quotation.total|floatformat:2 }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer class="aw-document-footer">
+        
+        <div class="aw-signature">
+            <div class="aw-signature-line"></div>
+            <strong>Authorized Signature</strong>
+            <span>AW SOLAR ACCESSORIES</span>
+        </div>
+    </footer>
+
+    <div class="aw-document-bottom">
+        AW SOLAR ACCESSORIES &nbsp; | &nbsp; Powering a Brighter Tomorrow
+    </div>
+
+</div>
+
+{% endblock %}
+

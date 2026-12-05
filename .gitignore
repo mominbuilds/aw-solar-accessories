@@ -1,0 +1,38 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Database and private data
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3*
+media/
+
+# Backups
+*backup*
+*.bak
+*.old
+
+# Django generated files
+staticfiles/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Old rollback snapshots
+*_before_rollback.*

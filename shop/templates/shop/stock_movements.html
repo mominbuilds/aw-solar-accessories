@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Movement History | AW Solar Accessories</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #263238;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: #263b50;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #172a3a;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #2878c8;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            max-width: 300px;
+        }
+
+        .summary-card h3 {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th,
+        td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f7f9fb;
+            color: #555;
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .purchase {
+            background: #e3f7eb;
+            color: #16834b;
+        }
+
+        .sale {
+            background: #fde7e7;
+            color: #c83232;
+        }
+
+        .adjustment {
+            background: #fff2d8;
+            color: #b87912;
+        }
+
+        .reversal {
+            background: #eee8ff;
+            color: #6842a5;
+        }
+
+        .positive {
+            color: #16834b;
+            font-weight: bold;
+        }
+
+        .negative {
+            color: #c83232;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div>
+                <h1>📊 Stock Movement History</h1>
+                <p>Track every recorded addition and deduction of product stock.</p>
+            </div>
+
+            <a href="{% url 'dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- Summary -->
+
+        <div class="summary-card">
+
+            <h3>Total Stock Movements</h3>
+
+            <div class="value">
+                {{ total_movements }}
+            </div>
+
+        </div>
+
+
+        <!-- Movement Table -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <h2>Movement Records</h2>
+
+                <p>Latest stock movements appear first.</p>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Date & Time</th>
+                            <th>Product</th>
+                            <th>Movement Type</th>
+                            <th>Quantity Change</th>
+                            <th>Reference</th>
+                            <th>Processed By</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for movement in movements %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                {{ movement.created_at|date:"d M Y" }}
+                                <br>
+                                <small>{{ movement.created_at|date:"h:i A" }}</small>
+                            </td>
+
+                            <td>
+                                <strong>{{ movement.product.name }}</strong>
+                            </td>
+
+                            <td>
+
+                                {% if movement.movement_type == "PURCHASE" %}
+
+                                <span class="badge purchase">Purchase</span>
+
+                                {% elif movement.movement_type == "SALE" %}
+
+                                <span class="badge sale">Sale</span>
+
+                                {% elif movement.movement_type == "ADJUSTMENT" %}
+
+                                <span class="badge adjustment">Adjustment</span>
+
+                                {% elif movement.movement_type == "REVERSAL" %}
+
+                                <span class="badge reversal">Reversal</span>
+
+                                {% else %}
+
+                                <span class="badge">{{ movement.get_movement_type_display }}</span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if movement.quantity_change > 0 %}
+
+                                <span class="positive">
+                                    +{{ movement.quantity_change|floatformat:2 }}
+                                </span>
+
+                                {% elif movement.quantity_change < 0 %} <span class="negative">
+                                    {{ movement.quantity_change|floatformat:2 }}
+                                    </span>
+
+                                    {% else %}
+
+                                    {{ movement.quantity_change|floatformat:2 }}
+
+                                    {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ movement.reference|default:"—" }}
+                            </td>
+
+                            <td>
+                                {% if movement.created_by %}
+                                {{ movement.created_by.username }}
+                                {% else %}
+                                System
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                No stock movement records found yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            AW Solar Accessories | Stock Movement History
+        </div>
+
+    </div>
+
+</body>
+
+</html>

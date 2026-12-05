@@ -1,0 +1,874 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Dashboard | AW Solar Accessories{% endblock %}
+
+{% block header_title %}Executive Dashboard{% endblock %}
+
+{% block extra_head %}
+<style>
+/* =========================================================
+   AW SOLAR ACCESSORIES - LUXURY EXECUTIVE DASHBOARD
+   Dashboard-only styling. No shared files are modified.
+   ========================================================= */
+
+body:has(.aw-luxury-dashboard) {
+    background: #f7f5f3;
+    color: #29242a;
+    font-family: "Segoe UI", Inter, Arial, sans-serif;
+}
+
+body:has(.aw-luxury-dashboard) .app-layout {
+    background: #f7f5f3;
+}
+
+body:has(.aw-luxury-dashboard) .sidebar {
+    background: linear-gradient(165deg, #123b2b 0%, #174a35 52%, #0c2d20 100%);
+    width: 258px;
+    padding: 29px 17px;
+    box-shadow: 8px 0 30px rgba(47, 18, 30, .08);
+    position: relative;
+    overflow: hidden;
+}
+
+body:has(.aw-luxury-dashboard) .sidebar::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(222, 183, 132, .10);
+    border-radius: 50%;
+    right: -145px;
+    bottom: 55px;
+    pointer-events: none;
+}
+
+body:has(.aw-luxury-dashboard) .brand {
+    padding: 8px 13px 27px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+body:has(.aw-luxury-dashboard) .brand h2 {
+    color: #f5fff8;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+body:has(.aw-luxury-dashboard) .brand p {
+    color: #b9d5c5;
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+body:has(.aw-luxury-dashboard) .nav-label {
+    color: #a9c7b6;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin: 25px 0 11px;
+}
+
+body:has(.aw-luxury-dashboard) .nav-link {
+    position: relative;
+    z-index: 1;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #d9e9df;
+    font-size: 13px;
+    font-weight: 550;
+    transition: .22s ease;
+}
+
+body:has(.aw-luxury-dashboard) .nav-link:hover {
+    background: rgba(255,255,255,.09);
+    border-color: rgba(255,255,255,.08);
+    color: white;
+    transform: translateX(3px);
+}
+
+body:has(.aw-luxury-dashboard) .nav-link.active {
+    background: linear-gradient(110deg, #5dbb83, #368b5b);
+    color: #123b2b;
+    border-color: #9bd5b1;
+    font-weight: 800;
+    box-shadow: 0 5px 17px rgba(0,0,0,.17);
+}
+
+body:has(.aw-luxury-dashboard) .topbar {
+    min-height: 77px;
+    padding: 15px 36px;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid #ebe4e1;
+}
+
+body:has(.aw-luxury-dashboard) .topbar h3 {
+    color: #183d2c;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -.35px;
+}
+
+body:has(.aw-luxury-dashboard) .topbar-info {
+    color: #9a858b;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+body:has(.aw-luxury-dashboard) .page-container {
+    max-width: 1700px;
+    padding: 32px 36px 45px;
+}
+
+/* Dashboard design system */
+
+.aw-luxury-dashboard {
+    --ald-green: #682b40;
+    --ald-green-dark: #421b2b;
+    --ald-gold: #c39a68;
+    --ald-gold-light: #f5eadc;
+    --ald-ink: #233a2e;
+    --ald-muted: #887d81;
+    --ald-line: #eee7e5;
+    --ald-white: #ffffff;
+
+    width: 100%;
+    color: var(--ald-ink);
+    font-family: "Segoe UI", Inter, Arial, sans-serif;
+}
+
+.aw-luxury-dashboard *,
+.aw-luxury-dashboard *::before,
+.aw-luxury-dashboard *::after {
+    box-sizing: border-box;
+}
+
+.ald-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 245px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 39px 46px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 21px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(190,225,199,.18), transparent 24%),
+        radial-gradient(circle at 72% 110%, rgba(95,173,119,.18), transparent 36%),
+        linear-gradient(112deg, #123b2b 0%, #1b563b 58%, #28764f 100%);
+    box-shadow: 0 17px 40px rgba(18,59,43,.15);
+}
+
+.ald-hero::before,
+.ald-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(191,225,201,.24);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ald-hero::before {
+    width: 390px;
+    height: 390px;
+    right: 5%;
+    top: -245px;
+}
+
+.ald-hero::after {
+    width: 270px;
+    height: 270px;
+    right: 18%;
+    bottom: -205px;
+}
+
+.ald-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+}
+
+.ald-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #b8e1c6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.ald-eyebrow::before {
+    content: "";
+    width: 27px;
+    height: 2px;
+    background: #5dbb83;
+}
+
+.ald-hero h1 {
+    margin: 0;
+    color: #fffaf7;
+    font-size: clamp(29px, 3.4vw, 43px);
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: -1.4px;
+}
+
+.ald-hero h1 span {
+    color: #b8e8c8;
+}
+
+.ald-hero-description {
+    max-width: 490px;
+    margin: 15px 0 0;
+    color: #d5e9dc;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.ald-hero-badge {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 145px;
+    width: 145px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(231,199,158,.48);
+    border-radius: 50%;
+    background: rgba(255,255,255,.055);
+    box-shadow: inset 0 0 30px rgba(255,255,255,.035);
+    color: #f1d5b1;
+}
+
+.ald-hero-badge strong {
+    font-size: 38px;
+    font-weight: 850;
+    letter-spacing: -3px;
+}
+
+.ald-hero-badge span {
+    margin-top: 4px;
+    font-size: 9px;
+    letter-spacing: 2.2px;
+    font-weight: 800;
+}
+
+/* Section headings */
+
+.ald-section {
+    margin-bottom: 34px;
+}
+
+.ald-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.ald-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: #43845e;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ald-section-heading h2 {
+    margin: 0;
+    color: #213d2d;
+    font-size: 22px;
+    font-weight: 780;
+    letter-spacing: -.65px;
+}
+
+.ald-section-heading p {
+    margin: 6px 0 0;
+    color: #93878b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Financial overview */
+
+.ald-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 19px;
+}
+
+.ald-kpi {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: 24px 25px 23px;
+    border: 1px solid var(--ald-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(57,37,44,.045);
+    transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.ald-kpi:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(57,37,44,.10);
+}
+
+.ald-kpi::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    right: -55px;
+    bottom: -68px;
+    border-radius: 50%;
+    background: var(--ald-tint);
+}
+
+.ald-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ald-kpi-label {
+    color: #81747a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ald-kpi-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: var(--ald-tint);
+    color: var(--ald-accent);
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.ald-kpi-value {
+    position: relative;
+    z-index: 1;
+    overflow-wrap: anywhere;
+    margin-top: 21px;
+    color: #203c2c;
+    font-size: clamp(21px, 2.2vw, 30px);
+    font-weight: 850;
+    letter-spacing: -.8px;
+    line-height: 1.25;
+}
+
+.ald-kpi-caption {
+    margin-top: 9px;
+    color: #a1969a;
+    font-size: 11px;
+}
+
+.ald-sales {
+    --ald-accent: #2f8052;
+    --ald-tint: #e8f4ec;
+}
+
+.ald-monthly {
+    --ald-accent: #718f48;
+    --ald-tint: #edf5e8;
+}
+
+.ald-products {
+    --ald-accent: #39785a;
+    --ald-tint: #eaf3f0;
+}
+
+/* Quick actions */
+
+.ald-action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 19px;
+}
+
+.ald-action-card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    padding: 24px;
+    border: 1px solid var(--ald-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(57,37,44,.04);
+    transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.ald-action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(57,37,44,.09);
+}
+
+.ald-action-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 19px;
+    border-radius: 14px;
+    background: var(--ald-icon-bg);
+    color: var(--ald-icon-color);
+    font-size: 21px;
+    font-weight: 850;
+}
+
+.ald-action-card h3 {
+    margin: 0;
+    color: #244332;
+    font-size: 16px;
+    font-weight: 780;
+}
+
+.ald-action-card p {
+    min-height: 40px;
+    margin: 9px 0 21px;
+    color: #93878b;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.ald-action-button {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding: 11px 14px;
+    border: 1px solid var(--ald-button-border);
+    border-radius: 10px;
+    background: var(--ald-button-bg);
+    color: var(--ald-button-text);
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.ald-action-button:hover {
+    background: var(--ald-button-hover);
+    border-color: var(--ald-button-hover);
+    color: #fff;
+}
+
+.ald-action-button span:last-child {
+    font-size: 17px;
+}
+
+.ald-quotation {
+    --ald-icon-bg: #e8f4ec;
+    --ald-icon-color: #2f8052;
+    --ald-button-bg: #edf7f0;
+    --ald-button-border: #d5eadc;
+    --ald-button-text: #246b43;
+    --ald-button-hover: #246b43;
+}
+
+.ald-bill {
+    --ald-icon-bg: #edf5e8;
+    --ald-icon-color: #718f48;
+    --ald-button-bg: #f0f6e9;
+    --ald-button-border: #dcebd6;
+    --ald-button-text: #547e3c;
+    --ald-button-hover: #547e3c;
+}
+
+.ald-product {
+    --ald-icon-bg: #eaf3f0;
+    --ald-icon-color: #39785a;
+    --ald-button-bg: #eaf5ed;
+    --ald-button-border: #d6eadb;
+    --ald-button-text: #286443;
+    --ald-button-hover: #286443;
+}
+
+/* Management */
+
+.ald-management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px;
+}
+
+.ald-management-card {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--ald-line);
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(57,37,44,.04);
+}
+
+.ald-management-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.ald-management-icon {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #e8f4ec;
+    color: #2f8052;
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.ald-management-card:nth-child(2) .ald-management-icon {
+    background: #edf5e8;
+    color: #718f48;
+}
+
+.ald-management-heading h3 {
+    margin: 0;
+    color: #213d2d;
+    font-size: 16px;
+    font-weight: 780;
+}
+
+.ald-management-description {
+    margin: 0 0 21px;
+    color: #93878b;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.ald-management-links {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+}
+
+.ald-management-link {
+    min-width: 0;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 13px;
+    border: 1px solid #eee7e5;
+    border-radius: 10px;
+    background: #fcfaf9;
+    color: #66565d;
+    font-size: 11px;
+    font-weight: 750;
+    transition: .2s ease;
+}
+
+.ald-management-link span:last-child {
+    color: #b38b6d;
+    font-size: 16px;
+}
+
+.ald-management-link:hover {
+    border-color: #a8d2b4;
+    background: #edf7f0;
+    color: #246b43;
+}
+
+/* Responsive layouts */
+
+@media (max-width: 1100px) {
+    body:has(.aw-luxury-dashboard) .page-container {
+        padding: 25px 23px 38px;
+    }
+
+    .ald-hero {
+        padding: 32px;
+    }
+
+    .ald-management-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    body:has(.aw-luxury-dashboard) .sidebar {
+        width: 210px;
+    }
+
+    .ald-kpi-grid,
+    .ald-action-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ald-hero-badge {
+        width: 110px;
+        height: 110px;
+        flex-basis: 110px;
+    }
+
+    .ald-hero-badge strong {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 650px) {
+    body:has(.aw-luxury-dashboard) .sidebar {
+        width: 100%;
+    }
+
+    body:has(.aw-luxury-dashboard) .page-container {
+        padding: 20px 15px 30px;
+    }
+
+    .ald-hero {
+        min-height: auto;
+        padding: 29px 23px;
+    }
+
+    .ald-hero-badge {
+        display: none;
+    }
+
+    .ald-hero h1 {
+        font-size: 29px;
+    }
+
+    .ald-kpi-grid,
+    .ald-action-grid,
+    .ald-management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ald-management-card {
+        padding: 21px;
+    }
+
+    .ald-management-links {
+        grid-template-columns: 1fr;
+    }
+
+    .ald-section-heading h2 {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aw-luxury-dashboard *,
+    .aw-luxury-dashboard *::before,
+    .aw-luxury-dashboard *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="aw-luxury-dashboard">
+
+    <section class="ald-hero">
+        <div class="ald-hero-content">
+            <div class="ald-eyebrow">AW Solar Accessories | Executive Overview</div>
+
+            <h1>
+                Welcome back,<br>
+                <span>{{ request.user.username }}.</span>
+            </h1>
+
+            <p class="ald-hero-description">
+                Every detail of your business, thoughtfully brought together.
+                Monitor performance, manage operations and keep your business
+                moving forward with clarity.
+            </p>
+        </div>
+
+        <div class="ald-hero-badge" aria-hidden="true">
+            <strong>AW</strong>
+            <span>SOLAR</span>
+        </div>
+    </section>
+
+    <section class="ald-section">
+        <div class="ald-section-heading">
+            <div>
+                <span class="ald-kicker">Your business at a glance</span>
+                <h2>Financial Overview</h2>
+                <p>Key performance figures from your business.</p>
+            </div>
+        </div>
+
+        <div class="ald-kpi-grid">
+
+            <article class="ald-kpi ald-sales">
+                <div class="ald-kpi-top">
+                    <span class="ald-kpi-label">Today's Sales</span>
+                    <span class="ald-kpi-icon" aria-hidden="true">Rs</span>
+                </div>
+                <div class="ald-kpi-value">
+                    Rs. {{ today_revenue|default:0|floatformat:2 }}
+                </div>
+                <div class="ald-kpi-caption">Revenue recorded today</div>
+            </article>
+
+            <article class="ald-kpi ald-monthly">
+                <div class="ald-kpi-top">
+                    <span class="ald-kpi-label">Monthly Revenue</span>
+                    <span class="ald-kpi-icon" aria-hidden="true">M</span>
+                </div>
+                <div class="ald-kpi-value">
+                    Rs. {{ monthly_revenue|default:0|floatformat:2 }}
+                </div>
+                <div class="ald-kpi-caption">Revenue recorded this month</div>
+            </article>
+
+            <article class="ald-kpi ald-products">
+                <div class="ald-kpi-top">
+                    <span class="ald-kpi-label">Active Products</span>
+                    <span class="ald-kpi-icon" aria-hidden="true">P</span>
+                </div>
+                <div class="ald-kpi-value">
+                    {{ total_products|default:0 }}
+                </div>
+                <div class="ald-kpi-caption">Products in your catalogue</div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="ald-section">
+        <div class="ald-section-heading">
+            <div>
+                <span class="ald-kicker">Designed for productivity</span>
+                <h2>Quick Actions</h2>
+                <p>Start your most important business tasks.</p>
+            </div>
+        </div>
+
+        <div class="ald-action-grid">
+
+            <article class="ald-action-card ald-quotation">
+                <div class="ald-action-icon" aria-hidden="true">Q</div>
+                <h3>Create Quotation</h3>
+                <p>Prepare a professional price quotation for your customer.</p>
+                <a href="{% url 'quotation_create' %}" class="ald-action-button">
+                    <span>New Quotation</span><span>&rarr;</span>
+                </a>
+            </article>
+
+            <article class="ald-action-card ald-bill">
+                <div class="ald-action-icon" aria-hidden="true">B</div>
+                <h3>Create Bill</h3>
+                <p>Create a customer bill and record a new business sale.</p>
+                <a href="{% url 'bill_create' %}" class="ald-action-button">
+                    <span>New Bill</span><span>&rarr;</span>
+                </a>
+            </article>
+
+            <article class="ald-action-card ald-product">
+                <div class="ald-action-icon" aria-hidden="true">+</div>
+                <h3>Add Product</h3>
+                <p>Expand your catalogue and add a new product.</p>
+                <a href="{% url 'product_create' %}" class="ald-action-button">
+                    <span>Add Product</span><span>&rarr;</span>
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="ald-section">
+        <div class="ald-section-heading">
+            <div>
+                <span class="ald-kicker">Everything in its place</span>
+                <h2>Management Centre</h2>
+                <p>Your business documents and operations, organized.</p>
+            </div>
+        </div>
+
+        <div class="ald-management-grid">
+
+            <article class="ald-management-card">
+                <div class="ald-management-heading">
+                    <div class="ald-management-icon" aria-hidden="true">D</div>
+                    <h3>Document Management</h3>
+                </div>
+
+                <p class="ald-management-description">
+                    Access and manage your quotations, bills and complete sales history.
+                </p>
+
+                <div class="ald-management-links">
+                    <a href="{% url 'quotation_list' %}" class="ald-management-link">
+                        <span>View Quotations</span><span>&rarr;</span>
+                    </a>
+
+                    <a href="{% url 'bill_list' %}" class="ald-management-link">
+                        <span>View Bills</span><span>&rarr;</span>
+                    </a>
+
+                    <a href="{% url 'sales_history' %}" class="ald-management-link">
+                        <span>Sales History</span><span>&rarr;</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="ald-management-card">
+                <div class="ald-management-heading">
+                    <div class="ald-management-icon" aria-hidden="true">M</div>
+                    <h3>Business Management</h3>
+                </div>
+
+                <p class="ald-management-description">
+                    Keep your product catalogue, customer records and reports organized.
+                </p>
+
+                <div class="ald-management-links">
+                    <a href="{% url 'product_list' %}" class="ald-management-link">
+                        <span>Products</span><span>&rarr;</span>
+                    </a>
+
+                    <a href="{% url 'customer_list' %}" class="ald-management-link">
+                        <span>Customers</span><span>&rarr;</span>
+                    </a>
+
+                    <a href="{% url 'reports' %}" class="ald-management-link">
+                        <span>Reports</span><span>&rarr;</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}

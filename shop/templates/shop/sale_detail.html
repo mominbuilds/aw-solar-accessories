@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sale Details | AW Solar Accessories</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1,
+        h2 {
+            color: #17365d;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .draft {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .posted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .info {
+            background: #f1f4f8;
+            padding: 18px;
+            border-radius: 7px;
+            margin: 20px 0;
+            line-height: 1.9;
+        }
+
+        .customer-link {
+            color: #2878c8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .customer-link:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #e5e9ef;
+            text-align: left;
+        }
+
+        th {
+            background: #eef2f7;
+        }
+
+        .summary {
+            max-width: 420px;
+            margin: 25px 0 25px auto;
+            background: #f1f8f4;
+            padding: 20px;
+            border-radius: 7px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #dce8df;
+        }
+
+        .profit {
+            color: #147d50;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        button,
+        .back-link {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .post-btn {
+            background: #176b45;
+            color: white;
+        }
+
+        .back-link {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 650px;
+                font-size: 12px;
+            }
+
+            th,
+            td {
+                padding: 7px 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Sale Details #{{ sale.id }}</h1>
+
+        <span class="status {% if sale.status == 'POSTED' %}posted{% else %}draft{% endif %}">
+            {{ sale.get_status_display }}
+        </span>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="{% if message.tags == 'success' %}success{% else %}error{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="info">
+
+            <strong>Customer:</strong>
+
+            {% if sale.customer %}
+            <a href="{% url 'customer_detail' sale.customer.pk %}" class="customer-link">
+                {{ sale.customer.name }}
+            </a>
+            {% else %}
+            {{ sale.customer_name|default:"Walk-in Customer" }}
+            {% endif %}
+
+            <br>
+
+            <strong>Sale Date:</strong>
+            {{ sale.sale_date|date:"d M Y, h:i A" }}
+            <br>
+
+            <strong>Created By:</strong>
+            {{ sale.created_by|default:"Unknown" }}
+            <br>
+
+            <strong>Notes:</strong>
+            {{ sale.notes|default:"None" }}
+
+        </div>
+
+        <h2>Products Sold</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Selling Price</th>
+                        <th>Unit Cost</th>
+                        <th>Revenue</th>
+                        <th>Profit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for line in line_details %}
+                    <tr>
+                        <td>{{ line.item.product.name }}</td>
+                        <td>{{ line.item.quantity }}</td>
+                        <td>Rs. {{ line.item.selling_price|floatformat:2 }}</td>
+                        <td>Rs. {{ line.unit_cost|floatformat:2 }}</td>
+                        <td>Rs. {{ line.line_revenue|floatformat:2 }}</td>
+                        <td>Rs. {{ line.line_profit|floatformat:2 }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No products added to this sale.</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="summary">
+
+            <div class="summary-row">
+                <span>Total Revenue</span>
+                <strong>Rs. {{ total_revenue|floatformat:2 }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Total Cost</span>
+                <strong>Rs. {{ total_cost|floatformat:2 }}</strong>
+            </div>
+
+            <div class="summary-row profit">
+                <span>Gross Profit</span>
+                <span>Rs. {{ gross_profit|floatformat:2 }}</span>
+            </div>
+
+        </div>
+
+        {% if sale.status == 'DRAFT' %}
+
+        <div class="warning">
+            <strong>Review before posting:</strong><br>
+            This is a draft sale. The profit shown is estimated using
+            the current average product costs. Posting will record the
+            actual cost snapshots and deduct quantities from inventory.
+        </div>
+
+        <form method="POST" action="{% url 'sale_post' sale.id %}"
+            onsubmit="return confirm('Are you sure you want to confirm this sale? Inventory will be updated.');">
+
+            {% csrf_token %}
+
+            <button type="submit" class="post-btn">
+                Confirm & Post Sale
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="success">
+            This sale has been posted successfully. Inventory has been updated.
+        </div>
+
+        {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'sale_history' %}" class="back-link">
+            Back to Sales History
+        </a>
+
+    </div>
+
+</body>
+
+</html>

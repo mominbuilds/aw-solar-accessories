@@ -1,0 +1,701 @@
+﻿{% extends "shop/base.html" %}
+
+{% block title %}{{ bill.number }} | AW Solar Accessories{% endblock %}
+{% block header_title %}Bill Details{% endblock %}
+
+{% block extra_head %}
+<style>
+    .bill-screen-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .bill-screen-card {
+        background: #fff;
+        border: 1px solid #e3eae5;
+        border-radius: 10px;
+        padding: 17px;
+    }
+
+    .bill-screen-card span {
+        display: block;
+        color: #75847b;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .bill-screen-card strong {
+        font-size: 21px;
+        color: #153d2c;
+    }
+
+    .bill-screen-section {
+        background: #fff;
+        border: 1px solid #e3eae5;
+        border-radius: 10px;
+        padding: 22px;
+        margin-bottom: 22px;
+    }
+
+    .bill-screen-section h3 {
+        margin-top: 0;
+        margin-bottom: 17px;
+    }
+
+    .bill-screen-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        align-items: center;
+    }
+
+    .bill-status {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .bill-status.draft {
+        background: #fff4d6;
+        color: #946200;
+    }
+
+    .bill-status.completed {
+        background: #e5f5eb;
+        color: #176b45;
+    }
+
+    .bill-status.void {
+        background: #fdebed;
+        color: #b02a37;
+    }
+
+    .bill-screen-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .bill-screen-table th,
+    .bill-screen-table td {
+        padding: 11px 9px;
+        border-bottom: 1px solid #e3eae5;
+        text-align: left;
+    }
+
+    .bill-screen-table th {
+        background: #f4f7f5;
+    }
+
+    .bill-screen-table .right {
+        text-align: right;
+    }
+
+    .bill-payment-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .bill-payment-summary > div {
+        padding: 12px;
+        background: #f7f8f7;
+        border: 1px solid #e3eae5;
+        border-radius: 7px;
+    }
+
+    .bill-payment-summary span {
+        display: block;
+        color: #75847b;
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .bill-payment-summary strong {
+        font-size: 15px;
+    }
+
+    .aw-bill-document .aw-payment-print {
+        margin-top: 10px;
+        border: 1px solid #999;
+        padding: 7px;
+    }
+
+    .aw-bill-document .aw-payment-print table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+    }
+
+    .aw-bill-document .aw-payment-print th,
+    .aw-bill-document .aw-payment-print td {
+        border-bottom: 1px solid #ccc;
+        padding: 4px 5px;
+        text-align: left;
+    }
+
+    .aw-bill-document .aw-payment-print th {
+        background: #f1eeee;
+    }
+
+    .aw-bill-document .aw-payment-print-title {
+        color: #a80000;
+        font-weight: bold;
+        margin-bottom: 5px;
+        font-size: 11px;
+    }
+
+    .aw-bill-document .aw-bill-status {
+        text-align: center;
+        color: #a80000;
+        font-weight: bold;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    @media (max-width: 750px) {
+        .bill-screen-grid,
+        .bill-payment-summary {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media print {
+        @page {
+            size: A5 portrait;
+            margin: 4mm;
+        }
+
+        .bill-screen-grid,
+        .bill-screen-section,
+        .page-heading.no-print,
+        .no-print {
+            display: none !important;
+        }
+
+        .aw-document.aw-bill-document {
+            margin: 0 auto !important;
+            width: 140mm !important;
+            min-height: 0 !important;
+            height: auto !important;
+        }
+
+        .aw-bill-document .aw-payment-print {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- SCREEN HEADING AND ACTIONS -->
+
+<div class="page-heading no-print">
+    <div>
+        <h1>Invoice {{ bill.number }}</h1>
+        <p>View invoice details, manage payments and print the customer invoice.</p>
+    </div>
+
+    <div class="bill-screen-actions">
+        <a href="{% url 'bill_list' %}" class="btn btn-secondary">
+            Back to Bills
+        </a>
+
+        {% if bill.status == "DRAFT" %}
+        <a href="{% url 'bill_edit' bill.pk %}" class="btn btn-primary">
+            Edit Draft
+        </a>
+
+        <form method="POST" action="{% url 'bill_complete' bill.pk %}"
+              onsubmit="return confirm('Complete this bill? Only completed bills are counted as sales.');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">
+                Complete Bill
+            </button>
+        </form>
+        {% endif %}
+
+        {% if bill.status == "COMPLETED" and bill.balance > 0 %}
+        <a href="{% url 'payment_create' bill.pk %}" class="btn btn-primary">
+            + Add Payment
+        </a>
+        {% endif %}
+
+        <button type="button" onclick="window.print()" class="btn btn-primary">
+            Print Invoice
+        </button>
+    </div>
+</div>
+
+<!-- SCREEN STATUS -->
+
+<div class="bill-screen-section no-print">
+    <strong>Bill Status:</strong>
+
+    {% if bill.status == "DRAFT" %}
+        <span class="bill-status draft">DRAFT</span>
+    {% elif bill.status == "COMPLETED" %}
+        <span class="bill-status completed">COMPLETED</span>
+    {% else %}
+        <span class="bill-status void">VOID</span>
+    {% endif %}
+
+    {% if bill.source_quotation %}
+    <p style="margin-bottom:0; margin-top:12px;">
+        <strong>Source Quotation:</strong>
+        <a href="{% url 'quotation_detail' bill.source_quotation.pk %}">
+            {{ bill.source_quotation.number }}
+        </a>
+    </p>
+    {% endif %}
+</div>
+
+<!-- SCREEN FINANCIAL SUMMARY -->
+
+<div class="bill-screen-grid no-print">
+    <div class="bill-screen-card">
+        <span>Invoice Total</span>
+        <strong>Rs. {{ total|floatformat:2 }}</strong>
+    </div>
+
+    <div class="bill-screen-card">
+        <span>Amount Received</span>
+        <strong>Rs. {{ amount_paid|floatformat:2 }}</strong>
+    </div>
+
+    <div class="bill-screen-card">
+        <span>Remaining Balance</span>
+        <strong>Rs. {{ balance|floatformat:2 }}</strong>
+    </div>
+</div>
+
+<!-- SCREEN CUSTOMER AND INVOICE DETAILS -->
+
+<div class="bill-screen-section no-print">
+    <h3>Customer & Invoice Information</h3>
+
+    <div class="form-grid">
+        <div>
+            <p><strong>Customer:</strong><br>
+                {{ bill.customer_name|default:"Walk-in Customer" }}</p>
+
+            <p><strong>Phone:</strong><br>
+                {{ bill.customer_phone|default:"—" }}</p>
+
+            <p><strong>Address:</strong><br>
+                {{ bill.customer_address|default:"—"|linebreaksbr }}</p>
+        </div>
+
+        <div>
+            <p><strong>Invoice Number:</strong><br>
+                {{ bill.number }}</p>
+
+            <p><strong>Bill Date:</strong><br>
+                {{ bill.bill_date|date:"d M Y, h:i A" }}</p>
+
+            <p><strong>Payment Status:</strong><br>
+                {{ payment_status }}</p>
+
+            {% if bill.completed_at %}
+            <p><strong>Completed On:</strong><br>
+                {{ bill.completed_at|date:"d M Y, h:i A" }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN PRODUCT TABLE -->
+
+<div class="bill-screen-section no-print">
+    <h3>Products & Charges</h3>
+
+    <div class="table-wrapper">
+        <table class="bill-screen-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Product / Description</th>
+                    <th>SKU</th>
+                    <th class="right">Quantity</th>
+                    <th class="right">Unit Price</th>
+                    <th class="right">Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                        <strong>{{ item.product_name }}</strong>
+                        {% if item.description %}
+                        <br><small>{{ item.description }}</small>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.sku|default:"—" }}</td>
+                    <td class="right">{{ item.quantity|floatformat:2 }}</td>
+                    <td class="right">Rs. {{ item.unit_price|floatformat:2 }}</td>
+                    <td class="right">Rs. {{ item.line_total|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">No products have been added to this bill.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="max-width:350px; margin:20px 0 0 auto;">
+        <p>Subtotal:
+            <strong style="float:right;">Rs. {{ bill.subtotal|floatformat:2 }}</strong>
+        </p>
+        <p>Discount:
+            <strong style="float:right;">Rs. {{ bill.discount_amount|floatformat:2 }}</strong>
+        </p>
+        <p>Tax / Duties:
+            <strong style="float:right;">Rs. {{ bill.tax_amount|floatformat:2 }}</strong>
+        </p>
+        <hr>
+        <h3>
+            Grand Total:
+            <strong style="float:right;">Rs. {{ total|floatformat:2 }}</strong>
+        </h3>
+    </div>
+
+    {% if bill.notes %}
+    <div style="margin-top:20px;">
+        <strong>Notes:</strong>
+        <p>{{ bill.notes|linebreaksbr }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- SCREEN PAYMENT HISTORY -->
+
+<div class="bill-screen-section no-print">
+    <h3>Payment History</h3>
+
+    <div class="bill-payment-summary">
+        <div>
+            <span>Payment Status</span>
+            <strong>{{ payment_status }}</strong>
+        </div>
+        <div>
+            <span>Total Received</span>
+            <strong>Rs. {{ amount_paid|floatformat:2 }}</strong>
+        </div>
+        <div>
+            <span>Remaining Balance</span>
+            <strong>Rs. {{ balance|floatformat:2 }}</strong>
+        </div>
+    </div>
+
+    <div class="table-wrapper" style="margin-top:20px;">
+        <table class="bill-screen-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Method</th>
+                    <th>Payment Details</th>
+                    <th class="right">Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.payment_date|date:"d M Y, h:i A" }}</td>
+                    <td>{{ payment.get_payment_method_display }}</td>
+                    <td>
+                        <strong>{{ payment.service_name|default:"?" }}</strong>
+                        {% if payment.paid_from_account %}
+                            <br><small>Paid From: {{ payment.paid_from_account }}</small>
+                        {% endif %}
+                        {% if payment.transaction_reference %}
+                            <br><small>Reference: {{ payment.transaction_reference }}</small>
+                        {% endif %}
+                    </td>
+                    <td class="right">Rs. {{ payment.amount|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No payments have been recorded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if bill.status == "COMPLETED" and bill.balance <= 0 %}
+    <p style="color:#176b45; font-weight:bold; margin-top:15px;">
+        This bill has been fully paid.
+    </p>
+    {% elif bill.status == "DRAFT" %}
+    <p style="color:#946200; margin-top:15px;">
+        Complete this bill before recording payments.
+    </p>
+    {% endif %}
+</div>
+
+<!-- =====================================================
+     PRINTABLE CUSTOMER INVOICE
+===================================================== -->
+
+<div class="print-document aw-document aw-bill-document">
+
+    <header class="aw-company-header">
+        <div class="aw-brand">
+            <div class="aw-brand-mark">AW</div>
+            <div class="aw-brand-text">
+                <div class="aw-company-name">
+                    AW SOLAR <span>ACCESSORIES</span>
+                </div>
+                <div class="aw-tagline">Powering a Brighter Tomorrow</div>
+            </div>
+        </div>
+
+        <div class="aw-company-address">
+            Main Solar Market, Opposite Malik Hotel,<br>
+            Hussain Agahi, Multan.
+        </div>
+
+        <div class="aw-contact-row">
+            <div class="aw-contact-box">
+                <strong>CEO</strong>
+                Akhtar Hassan Niazi
+                <span>0306-2820306</span>
+            </div>
+
+            <div class="aw-contact-box">
+                <strong>Manager</strong>
+                Muzamil Niazi
+                <span>0304-3755964</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="aw-document-heading">
+        <span>SALES INVOICE</span>
+    </div>
+
+    {% if bill.status == "DRAFT" %}
+    <div class="aw-bill-status">DRAFT INVOICE — NOT A COMPLETED SALE</div>
+    {% elif bill.status == "VOID" %}
+    <div class="aw-bill-status">VOID INVOICE</div>
+    {% endif %}
+
+    <section class="aw-information">
+        <div class="aw-info-column">
+            <div class="aw-info-label">CUSTOMER DETAILS</div>
+
+            <div class="aw-info-line">
+                <strong>Customer:</strong>
+                <span>{{ bill.customer_name|default:"Walk-in Customer" }}</span>
+            </div>
+
+            <div class="aw-info-line">
+                <strong>Contact:</strong>
+                <span>{{ bill.customer_phone|default:"—" }}</span>
+            </div>
+
+            {% if bill.customer_address %}
+            <div class="aw-info-line">
+                <strong>Address:</strong>
+                <span>{{ bill.customer_address|linebreaksbr }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="aw-info-column">
+            <div class="aw-info-label">INVOICE DETAILS</div>
+
+            <div class="aw-info-line">
+                <strong>Invoice No:</strong>
+                <span>{{ bill.number }}</span>
+            </div>
+
+            <div class="aw-info-line">
+                <strong>Date:</strong>
+                <span>{{ bill.bill_date|date:"d M Y" }}</span>
+            </div>
+
+            <div class="aw-info-line">
+                <strong>Status:</strong>
+                <span>{{ bill.get_status_display }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="aw-items-section">
+        <table class="aw-items-table">
+            <thead>
+                <tr>
+                    <th class="aw-number-col">#</th>
+                    <th>PRODUCT / DESCRIPTION</th>
+                    <th class="aw-qty-col">QUANTITY</th>
+                    <th class="aw-price-col">UNIT PRICE</th>
+                    <th class="aw-amount-col">AMOUNT</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td class="aw-center">{{ forloop.counter }}</td>
+
+                    <td>
+                        <strong>{{ item.product_name }}</strong>
+
+                        {% if item.sku %}
+                        <span class="aw-item-sub">SKU: {{ item.sku }}</span>
+                        {% endif %}
+
+                        {% if item.description %}
+                        <span class="aw-item-sub">{{ item.description }}</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="aw-center">
+                        {{ item.quantity|floatformat:2 }}
+                    </td>
+
+                    <td class="aw-money">
+                        Rs. {{ item.unit_price|floatformat:2 }}
+                    </td>
+
+                    <td class="aw-money aw-item-total">
+                        Rs. {{ item.line_total|floatformat:2 }}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="aw-empty-row">
+                        No invoice items available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="aw-bottom-section">
+        <div class="aw-notes">
+            <div class="aw-section-heading">PAYMENT INFORMATION</div>
+
+            <p>
+                <strong>Payment Status:</strong>
+                {{ payment_status }}
+            </p>
+
+            <p>
+                <strong>Payment Method:</strong>
+                {% for payment in payments %}
+                    {{ payment.get_payment_method_display }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Not received
+                {% endfor %}
+            </p>
+
+            {% if bill.notes %}
+            <div class="aw-extra-notes">
+                <strong>Additional Notes:</strong><br>
+                {{ bill.notes|linebreaksbr }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="aw-totals">
+            <div class="aw-total-row">
+                <span>Sub Total</span>
+                <strong>Rs. {{ bill.subtotal|floatformat:2 }}</strong>
+            </div>
+
+            <div class="aw-total-row">
+                <span>Discount</span>
+                <strong>Rs. {{ bill.discount_amount|floatformat:2 }}</strong>
+            </div>
+
+            <div class="aw-total-row">
+                <span>Tax / Duties</span>
+                <strong>Rs. {{ bill.tax_amount|floatformat:2 }}</strong>
+            </div>
+
+            <div class="aw-total-row aw-grand-total">
+                <span>GRAND TOTAL</span>
+                <strong>Rs. {{ total|floatformat:2 }}</strong>
+            </div>
+
+            <div class="aw-total-row">
+                <span>Amount Received</span>
+                <strong>Rs. {{ amount_paid|floatformat:2 }}</strong>
+            </div>
+
+            <div class="aw-total-row">
+                <span>Balance Due</span>
+                <strong>Rs. {{ balance|floatformat:2 }}</strong>
+            </div>
+        </div>
+    </section>
+
+    {% if payments %}
+    <section class="aw-payment-print">
+        <div class="aw-payment-print-title">PAYMENT RECORD</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Method</th>
+                    <th>Payment Details</th>
+                    <th style="text-align:right;">Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.payment_date|date:"d M Y" }}</td>
+                    <td>{{ payment.get_payment_method_display }}</td>
+                    <td>
+                        <strong>{{ payment.service_name|default:"?" }}</strong>
+                        {% if payment.paid_from_account %}
+                            <br>Paid From: {{ payment.paid_from_account }}
+                        {% endif %}
+                        {% if payment.transaction_reference %}
+                            <br>Reference: {{ payment.transaction_reference }}
+                        {% endif %}
+                    </td>
+                    <td style="text-align:right;">
+                        Rs. {{ payment.amount|floatformat:2 }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    {% endif %}
+
+    <footer class="aw-document-footer">
+        <div class="aw-signature">
+            <div class="aw-signature-line"></div>
+            <strong>Authorized Signature</strong>
+            <span>AW SOLAR ACCESSORIES</span>
+        </div>
+    </footer>
+
+    <div class="aw-document-bottom">
+        AW SOLAR ACCESSORIES &nbsp; | &nbsp; Powering a Brighter Tomorrow
+    </div>
+
+</div>
+
+{% endblock %}
+

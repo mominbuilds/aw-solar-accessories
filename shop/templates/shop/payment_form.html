@@ -1,0 +1,372 @@
+﻿{% extends "shop/base.html" %}
+
+{% block title %}Record Payment | AW Solar Accessories{% endblock %}
+{% block header_title %}Record Payment{% endblock %}
+
+{% block extra_head %}
+<style>
+    .payment-page {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .payment-card {
+        background: #fff;
+        border: 1px solid #e3eae5;
+        border-radius: 12px;
+        padding: 26px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 15px rgba(30,60,40,.05);
+    }
+
+    .payment-card h2 {
+        margin: 0 0 20px;
+        font-size: 19px;
+        color: #153d2c;
+    }
+
+    .payment-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .summary-box {
+        padding: 17px;
+        border: 1px solid #e5ebe7;
+        border-radius: 9px;
+        background: #f8faf9;
+    }
+
+    .summary-box span {
+        display: block;
+        color: #75847b;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .summary-box strong {
+        font-size: 19px;
+        color: #153d2c;
+    }
+
+    .payment-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 19px;
+    }
+
+    .payment-field label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 8px;
+        color: #34483c;
+    }
+
+    .payment-field input,
+    .payment-field select,
+    .payment-field textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d8e1db;
+        border-radius: 7px;
+        background: #fff;
+        font-size: 14px;
+    }
+
+    .payment-field textarea {
+        resize: vertical;
+    }
+
+    .payment-field input:focus,
+    .payment-field select:focus,
+    .payment-field textarea:focus {
+        outline: none;
+        border-color: #176b45;
+        box-shadow: 0 0 0 3px rgba(23,107,69,.10);
+    }
+
+    .field-error {
+        color: #c62828;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .online-section {
+        grid-column: 1 / -1;
+        background: #f8faf9;
+        border: 1px solid #e1e9e3;
+        border-radius: 9px;
+        padding: 20px;
+    }
+
+    .online-section h3 {
+        margin: 0 0 17px;
+        font-size: 15px;
+        color: #176b45;
+    }
+
+    .payment-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+    }
+
+    .payment-btn {
+        display: inline-block;
+        border: 0;
+        border-radius: 7px;
+        padding: 12px 21px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .payment-btn-primary {
+        background: #176b45;
+        color: #fff;
+    }
+
+    .payment-btn-secondary {
+        background: #edf2ee;
+        color: #34483c;
+    }
+
+    .required-note {
+        color: #75847b;
+        font-size: 12px;
+        margin-top: 15px;
+    }
+
+    @media(max-width: 650px) {
+        .payment-summary,
+        .payment-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .payment-card {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="payment-page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Record Customer Payment</h1>
+            <p>Record a cash or online installment against this invoice.</p>
+        </div>
+    </div>
+
+    <div class="payment-card">
+
+        <h2>Invoice Summary — {{ bill.number }}</h2>
+
+        <div class="payment-summary">
+
+            <div class="summary-box">
+                <span>Invoice Total</span>
+                <strong>Rs. {{ bill.total|floatformat:2 }}</strong>
+            </div>
+
+            <div class="summary-box">
+                <span>Already Received</span>
+                <strong>Rs. {{ bill.amount_paid|floatformat:2 }}</strong>
+            </div>
+
+            <div class="summary-box">
+                <span>Remaining Balance</span>
+                <strong>Rs. {{ bill.balance|floatformat:2 }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="payment-card">
+
+            <h2>Payment Details</h2>
+
+            <div class="payment-grid">
+
+                <div class="payment-field">
+                    <label for="{{ form.amount.id_for_label }}">
+                        Amount Received *
+                    </label>
+                    {{ form.amount }}
+                    {% for error in form.amount.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="payment-field">
+                    <label for="{{ form.payment_method.id_for_label }}">
+                        Payment Method *
+                    </label>
+                    {{ form.payment_method }}
+                    {% for error in form.payment_method.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="payment-field">
+                    <label for="{{ form.payment_date.id_for_label }}">
+                        Payment Date *
+                    </label>
+                    {{ form.payment_date }}
+                    {% for error in form.payment_date.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="online-section" id="onlineSection">
+
+                    <h3>Online Payment Information</h3>
+
+                    <div class="payment-grid">
+
+                        <div class="payment-field">
+                            <label for="{{ form.service_type.id_for_label }}">
+                                Payment Service *
+                            </label>
+                            {{ form.service_type }}
+                            {% for error in form.service_type.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="payment-field" id="serviceNameGroup">
+                            <label id="serviceNameLabel"
+                                   for="{{ form.service_name.id_for_label }}">
+                                Bank / Service Name
+                            </label>
+                            {{ form.service_name }}
+                            {% for error in form.service_name.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="payment-field">
+                            <label for="{{ form.paid_from_account.id_for_label }}">
+                                Paid From (Account/Mobile Number) *
+                            </label>
+                            {{ form.paid_from_account }}
+                            {% for error in form.paid_from_account.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="payment-field">
+                            <label for="{{ form.transaction_reference.id_for_label }}">
+                                Transaction Reference *
+                            </label>
+                            {{ form.transaction_reference }}
+                            {% for error in form.transaction_reference.errors %}
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="payment-field" style="grid-column:1/-1;">
+                    <label for="{{ form.notes.id_for_label }}">
+                        Notes (Optional)
+                    </label>
+                    {{ form.notes }}
+                    {% for error in form.notes.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="field-error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <p class="required-note">
+                * Required fields. Online payments require a transaction reference.
+            </p>
+
+            <div class="payment-actions">
+
+                <a href="{% url 'bill_detail' bill.pk %}"
+                   class="payment-btn payment-btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="payment-btn payment-btn-primary">
+                    Record Payment
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const method = document.getElementById("id_payment_method");
+    const serviceType = document.getElementById("id_service_type");
+    const onlineSection = document.getElementById("onlineSection");
+    const serviceNameGroup = document.getElementById("serviceNameGroup");
+    const serviceName = document.getElementById("id_service_name");
+    const serviceNameLabel = document.getElementById("serviceNameLabel");
+
+    function updatePaymentFields() {
+
+        const isOnline = method && method.value === "ONLINE";
+
+        onlineSection.style.display = isOnline ? "block" : "none";
+
+        if (!isOnline) {
+            return;
+        }
+
+        const type = serviceType.value;
+
+        if (type === "BANK") {
+            serviceNameGroup.style.display = "block";
+            serviceNameLabel.textContent = "Bank Name *";
+            serviceName.placeholder = "e.g. HBL, Meezan Bank, UBL";
+        }
+        else if (type === "OTHER") {
+            serviceNameGroup.style.display = "block";
+            serviceNameLabel.textContent = "Other Service Name *";
+            serviceName.placeholder = "Enter payment service name";
+        }
+        else {
+            serviceNameGroup.style.display = "none";
+            serviceName.value = "";
+        }
+    }
+
+    method.addEventListener("change", updatePaymentFields);
+    serviceType.addEventListener("change", updatePaymentFields);
+
+    updatePaymentFields();
+});
+</script>
+
+{% endblock %}

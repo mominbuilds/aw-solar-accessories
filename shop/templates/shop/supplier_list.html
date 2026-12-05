@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW Solar Accessories | Suppliers</title>
+</head>
+
+<body>
+
+    <h1>AW Solar Accessories</h1>
+    <h2>Supplier Management</h2>
+
+    <a href="{% url 'supplier_create' %}">Add New Supplier</a> |
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+    <hr>
+
+    <h3>Supplier List</h3>
+
+    {% if suppliers %}
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Supplier Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for supplier in suppliers %}
+        <tr>
+            <td>{{ supplier.name }}</td>
+            <td>{{ supplier.phone|default:"N/A" }}</td>
+            <td>{{ supplier.email|default:"N/A" }}</td>
+            <td>
+                {% if supplier.is_active %}
+                Active
+                {% else %}
+                Inactive
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'supplier_detail' supplier.pk %}">View Details</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+    <p>No suppliers have been added yet.</p>
+    {% endif %}
+
+</body>
+
+</html>

@@ -1,0 +1,556 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW Solar Accessories | Business Reports</title>
+
+    <style>
+        :root {
+            --navy: #17365d;
+            --navy-dark: #102944;
+            --red: #c62828;
+            --green: #16845b;
+            --orange: #c47a16;
+            --background: #f3f5f9;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: var(--background);
+            color: #1e293b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: var(--red);
+            color: white;
+            font-weight: 800;
+            font-size: 21px;
+            border-radius: 10px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 25px;
+        }
+
+        .brand p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .button-secondary {
+            background: white;
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+
+        .filter-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+        }
+
+        .section-heading {
+            margin: 0 0 16px;
+            color: var(--navy);
+            font-size: 17px;
+        }
+
+        .filter-form {
+            display: flex;
+            align-items: end;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .field input {
+            min-width: 190px;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .period-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 21px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--navy);
+        }
+
+        .card.cash::before {
+            background: var(--green);
+        }
+
+        .card.online::before {
+            background: #3976bd;
+        }
+
+        .card.received::before {
+            background: var(--green);
+        }
+
+        .card.outstanding::before {
+            background: var(--orange);
+        }
+
+        .card.count::before {
+            background: var(--red);
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .card-value {
+            color: var(--navy);
+            font-size: clamp(20px, 2.2vw, 27px);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .card.cash .card-value,
+        .card.received .card-value {
+            color: var(--green);
+        }
+
+        .card.outstanding .card-value {
+            color: var(--orange);
+        }
+
+        .card.count .card-value {
+            color: var(--red);
+        }
+
+        .report-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+        }
+
+        .report-heading {
+            padding: 21px 23px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .report-heading h2 {
+            color: var(--navy);
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .report-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 7px 0 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        thead {
+            background: var(--navy);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px 13px;
+            text-align: right;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            font-size: 11px;
+            letter-spacing: .3px;
+        }
+
+        th:first-child,
+        td:first-child {
+            text-align: left;
+            padding-left: 22px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .month-name {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .money {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .report-note {
+            padding: 16px 22px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 16px;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .field,
+            .field input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 12mm;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .container {
+                max-width: none;
+            padding-left: 9mm; padding-right: 9mm; }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .header {
+                margin-bottom: 16px;
+            }
+
+            .brand h1 {
+                font-size: 22px;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                margin-bottom: 17px;
+            }
+
+            .card {
+                padding: 13px;
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .card-value {
+                font-size: 19px;
+            }
+
+            .filter-box,
+            .report-section {
+                box-shadow: none;
+            }
+
+            .report-section {
+                break-inside: avoid;
+            }
+
+            table {
+                min-width: 0;
+            }
+
+            th, td {
+                padding: 10px 8px;
+                font-size: 10px;
+            }
+
+            .footer {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-mark">AW</div>
+            <div>
+                <h1>AW SOLAR ACCESSORIES</h1>
+                <p>BUSINESS FINANCIAL REPORT</p>
+            </div>
+        </div>
+
+        <div class="header-actions no-print">
+            <a href="/" class="button button-secondary">Back to Dashboard</a>
+            <button type="button" class="button button-primary"
+                    onclick="window.print()">Print Report</button>
+        </div>
+    </header>
+
+    <section class="filter-box no-print">
+        <h2 class="section-heading">Report Period</h2>
+
+        <form method="GET" class="filter-form">
+            <div class="field">
+                <label for="start_date">Start Date</label>
+                <input type="date" id="start_date" name="start_date"
+                       value="{{ start_date|date:'Y-m-d' }}" required>
+            </div>
+
+            <div class="field">
+                <label for="end_date">End Date</label>
+                <input type="date" id="end_date" name="end_date"
+                       value="{{ end_date|date:'Y-m-d' }}" required>
+            </div>
+
+            <button type="submit" class="button button-primary">
+                Generate Report
+            </button>
+        </form>
+
+        <div class="period-label">
+            Showing financial activity from
+            <strong>{{ start_date|date:"d M Y" }}</strong>
+            to
+            <strong>{{ end_date|date:"d M Y" }}</strong>
+        </div>
+    </section>
+
+    <section class="summary-grid">
+
+        <div class="card">
+            <div class="card-label">Total Sales Amount</div>
+            <div class="card-value">Rs. {{ revenue|floatformat:2 }}</div>
+        </div>
+
+        <div class="card cash">
+            <div class="card-label">Cash / By Hand Received</div>
+            <div class="card-value">Rs. {{ cash_received|floatformat:2 }}</div>
+        </div>
+
+        <div class="card online">
+            <div class="card-label">Online Received</div>
+            <div class="card-value">Rs. {{ online_received|floatformat:2 }}</div>
+        </div>
+
+        <div class="card received">
+            <div class="card-label">Total Amount Received</div>
+            <div class="card-value">Rs. {{ total_received|floatformat:2 }}</div>
+        </div>
+
+        <div class="card outstanding">
+            <div class="card-label">Outstanding Balance</div>
+            <div class="card-value">Rs. {{ outstanding_balance|floatformat:2 }}</div>
+        </div>
+
+        <div class="card count">
+            <div class="card-label">Completed Sales</div>
+            <div class="card-value">{{ total_transactions }}</div>
+        </div>
+
+    </section>
+
+    <section class="report-section">
+        <div class="report-heading">
+            <h2>Monthly Sales & Collection Breakdown</h2>
+            <p>
+                Monthly sales are classified by bill date.
+                Collections are classified by the date payments were received.
+            </p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Number of Sales</th>
+                        <th>Sales Amount</th>
+                        <th>Cash Received</th>
+                        <th>Online Received</th>
+                        <th>Total Received</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in monthly_report %}
+                    <tr>
+                        <td class="month-name">{{ row.month }}</td>
+                        <td>{{ row.sales_count }}</td>
+                        <td class="money">Rs. {{ row.sales_amount|floatformat:2 }}</td>
+                        <td class="money">Rs. {{ row.cash_received|floatformat:2 }}</td>
+                        <td class="money">Rs. {{ row.online_received|floatformat:2 }}</td>
+                        <td class="money"><strong>Rs. {{ row.total_received|floatformat:2 }}</strong></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No monthly records found for this period.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="report-note">
+            This report includes completed bills only. Quotations, draft bills,
+            and void bills are excluded. Outstanding balance represents the
+            current unpaid balance of completed bills within the selected
+            sales period. Collections include payments received during the
+            selected period against completed bills.
+        </div>
+    </section>
+
+    <div class="footer">
+        AW SOLAR ACCESSORIES &nbsp; | &nbsp; Business Financial Report
+    </div>
+
+</div>
+</body>
+</html>
+

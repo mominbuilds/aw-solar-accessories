@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW Solar Accessories | Supplier Details</title>
+</head>
+
+<body>
+
+    <h1>AW Solar Accessories</h1>
+    <h2>Supplier Details</h2>
+
+    <hr>
+
+    <h3>{{ supplier.name }}</h3>
+
+    <p><strong>Phone:</strong> {{ supplier.phone|default:"N/A" }}</p>
+
+    <p><strong>Email:</strong> {{ supplier.email|default:"N/A" }}</p>
+
+    <p><strong>Address:</strong> {{ supplier.address|default:"N/A" }}</p>
+
+    <p><strong>Notes:</strong> {{ supplier.notes|default:"N/A" }}</p>
+
+    <p>
+        <strong>Status:</strong>
+        {% if supplier.is_active %}
+        Active
+        {% else %}
+        Inactive
+        {% endif %}
+    </p>
+
+    <hr>
+
+    <h3>Purchase History</h3>
+
+    {% if supplier.purchases.all %}
+    <ul>
+        {% for purchase in supplier.purchases.all %}
+        <li>
+            <a href="{% url 'purchase_detail' purchase.pk %}">
+                Purchase #{{ purchase.pk }}
+            </a>
+        </li>
+        {% empty %}
+        <li>No purchases recorded for this supplier.</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No purchases recorded for this supplier.</p>
+    {% endif %}
+
+    <hr>
+
+    <a href="{% url 'supplier_edit' supplier.pk %}">Edit Supplier</a>
+    <br><br>
+
+    <a href="{% url 'supplier_list' %}">Back to Supplier List</a>
+
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW Solar Accessories | Customers</title>
+</head>
+
+<body>
+
+    <h1>AW Solar Accessories</h1>
+    <h2>Customer Management</h2>
+
+    <a href="{% url 'customer_create' %}">Add New Customer</a> |
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+    <hr>
+
+    <h3>Customer List</h3>
+
+    {% if customers %}
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Customer Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for customer in customers %}
+        <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.phone|default:"N/A" }}</td>
+            <td>{{ customer.email|default:"N/A" }}</td>
+            <td>
+                {% if customer.is_active %}
+                Active
+                {% else %}
+                Inactive
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'customer_detail' customer.pk %}">View Details</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+    <p>No customers have been added yet.</p>
+    {% endif %}
+
+</body>
+
+</html>

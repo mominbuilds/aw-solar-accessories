@@ -1,0 +1,127 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Quotations | AW Solar Accessories{% endblock %}
+
+{% block header_title %}Quotations{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Quotations</h1>
+        <p>Create and manage customer price quotations.</p>
+    </div>
+
+    <a href="{% url 'quotation_create' %}" class="btn btn-primary">
+        + New Quotation
+    </a>
+</div>
+
+
+<div class="card">
+
+    <div class="page-heading">
+        <div>
+            <h3>All Quotations</h3>
+            <p>View your saved customer quotations.</p>
+        </div>
+    </div>
+
+    {% if quotations %}
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Quotation No.</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Valid Until</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for quotation in quotations %}
+
+                <tr>
+                    <td>
+                        <strong>{{ quotation.number }}</strong>
+                    </td>
+
+                    <td>
+                        {{ quotation.customer_name|default:"Walk-in Customer" }}
+                    </td>
+
+                    <td>
+                        {{ quotation.quotation_date|date:"d M Y" }}
+                    </td>
+
+                    <td>
+                        {{ quotation.valid_until|date:"d M Y"|default:"—" }}
+                    </td>
+
+                    <td>
+                        <strong>Rs. {{ quotation.total|floatformat:2 }}</strong>
+                    </td>
+
+                    <td>
+                        {% if quotation.status == "ACCEPTED" %}
+                        <span class="badge badge-success">Accepted</span>
+                        {% elif quotation.status == "REJECTED" %}
+                        <span class="badge badge-danger">Rejected</span>
+                        {% elif quotation.status == "CONVERTED" %}
+                        <span class="badge badge-success">Converted</span>
+                        {% elif quotation.status == "EXPIRED" %}
+                        <span class="badge badge-danger">Expired</span>
+                        {% elif quotation.status == "SENT" %}
+                        <span class="badge badge-warning">Sent</span>
+                        {% else %}
+                        <span class="badge badge-secondary">
+                            {{ quotation.get_status_display }}
+                        </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'quotation_detail' quotation.pk %}" class="btn btn-secondary">
+                            View
+                        </a>
+
+                        {% if quotation.status == "DRAFT" %}
+                        <a href="{% url 'quotation_edit' quotation.pk %}" class="btn btn-primary">
+                            Edit
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No Quotations Yet</h3>
+        <p>You haven't created any customer quotations.</p>
+
+        <br>
+
+        <a href="{% url 'quotation_create' %}" class="btn btn-primary">
+            Create Your First Quotation
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purchase Details - AW Solar Accessories</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 5px;
+            background: #fff3cd;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .posted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .info {
+            margin: 25px 0;
+            line-height: 2;
+        }
+
+        .supplier-link {
+            color: #2878c8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .supplier-link:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f4f6f9;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        .back {
+            background: #e2e6ea;
+            color: #333;
+        }
+
+        .post {
+            background: #198754;
+            color: white;
+        }
+
+        .messages {
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #e8f4ff;
+            border-radius: 5px;
+        }
+
+        .warning {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Purchase Details</h1>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="messages">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <p>
+            {% if purchase.status == "POSTED" %}
+            <span class="status posted">POSTED</span>
+            {% else %}
+            <span class="status">DRAFT - NOT YET POSTED</span>
+            {% endif %}
+        </p>
+
+        <div class="info">
+
+            <strong>Purchase Number:</strong>
+            #{{ purchase.id }}
+            <br>
+
+            <strong>Supplier:</strong>
+
+            {% if purchase.supplier %}
+            <a href="{% url 'supplier_detail' purchase.supplier.pk %}" class="supplier-link">
+                {{ purchase.supplier.name }}
+            </a>
+            {% else %}
+            {{ purchase.supplier_name|default:"N/A" }}
+            {% endif %}
+
+            <br>
+
+            <strong>Purchase Date:</strong>
+            {{ purchase.purchase_date|date:"d M Y, h:i A" }}
+            <br>
+
+            <strong>Created By:</strong>
+            {{ purchase.created_by|default:"Unknown" }}
+            <br>
+
+            {% if purchase.notes %}
+            <strong>Notes:</strong>
+            {{ purchase.notes }}
+            {% endif %}
+
+        </div>
+
+        <h2>Purchased Products</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Unit Cost</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td>Rs. {{ item.unit_cost|floatformat:2 }}</td>
+
+                    <td>
+                        Rs. {{ item.quantity|floatformat:2 }}
+                        × {{ item.unit_cost|floatformat:2 }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No products found.</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <div class="total">
+            Total Purchase Cost: Rs. {{ total_cost|floatformat:2 }}
+        </div>
+
+        {% if purchase.status == "DRAFT" %}
+
+        <div class="warning">
+            <strong>Important:</strong>
+            This purchase has not affected your inventory yet.
+            Check the supplier, products, quantities and costs before posting.
+        </div>
+
+        <form method="POST" action="{% url 'purchase_post' purchase.id %}"
+            onsubmit="return confirm('Are you sure you want to post this purchase? This will update inventory.');">
+
+            {% csrf_token %}
+
+            <button type="submit" class="button post">
+                Confirm & Post Purchase
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p>
+            This purchase has been posted and its inventory changes have been recorded.
+        </p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{% url 'purchase_history' %}" class="button back">
+            Back to Purchase History
+        </a>
+
+    </div>
+
+</body>
+
+</html>

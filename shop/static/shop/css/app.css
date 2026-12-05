@@ -1,0 +1,1894 @@
+/* =========================================================
+   AW SOLAR ACCESSORIES — APPLICATION DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+    --primary: #123b5d;
+    --primary-dark: #0b2942;
+    --primary-light: #eaf2f8;
+
+    --accent: #e6a23c;
+    --success: #198754;
+    --danger: #dc3545;
+    --warning: #f0ad4e;
+    --info: #0d6efd;
+
+    --background: #f4f6f9;
+    --surface: #ffffff;
+
+    --text: #263445;
+    --muted: #718096;
+    --border: #e2e8f0;
+
+    --radius: 10px;
+    --shadow: 0 3px 12px rgba(15, 35, 55, 0.06);
+}
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================================================
+   PAGE LAYOUT
+   ========================================================= */
+
+.container,
+.container-fluid,
+.page-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.page-header h1,
+.page-header h2 {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.page-description {
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 16px 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-footer {
+    padding: 14px 20px;
+    background: #fafbfd;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--warning);
+    color: #263445;
+}
+
+.btn-secondary {
+    background: #64748b;
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.btn-sm {
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #344054;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea,
+.form-control,
+.form-select {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(18, 59, 93, 0.10);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    min-height: auto;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-help,
+.help-text {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #f7f9fc;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+td {
+    font-size: 13px;
+}
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.badge,
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-secondary {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* =========================================================
+   DASHBOARD STATISTICS
+   ========================================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3 {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card .stat-value {
+    color: var(--primary-dark);
+    font-size: 25px;
+    font-weight: 750;
+}
+
+/* =========================================================
+   DOCUMENT FORMS
+   QUOTATIONS AND BILLS
+   ========================================================= */
+
+.document-section {
+    margin-bottom: 22px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.document-section-title {
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary-dark);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.document-items-table input,
+.document-items-table select {
+    min-width: 85px;
+}
+
+.document-items-table .product-name-field {
+    min-width: 150px;
+}
+
+.document-items-table .description-field {
+    min-width: 130px;
+}
+
+.document-summary {
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.document-summary .summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 7px 0;
+}
+
+.document-summary .grand-total {
+    margin-top: 10px;
+    padding-top: 13px;
+    border-top: 2px solid var(--primary);
+    color: var(--primary-dark);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   ALERTS AND MESSAGES
+   ========================================================= */
+
+.alert,
+.messages li {
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: white;
+}
+
+.alert-success {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.alert-danger {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.alert-warning {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.alert-info {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+/* =========================================================
+   EMPTY STATES
+   ========================================================= */
+
+.empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+}
+
+/* =========================================================
+   DOCUMENT PRINT STYLING
+   A4 PORTRAIT — QUOTATIONS AND BILLS
+   ========================================================= */
+
+.print-document {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: 12mm;
+    background: white;
+    color: #17212b;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.10);
+}
+
+.company-name {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.company-tagline {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.document-title {
+    margin: 22px 0;
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.document-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 18px 0;
+}
+
+.document-meta-block {
+    flex: 1;
+}
+
+.document-meta-block h4 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.document-meta-block p {
+    margin: 3px 0;
+    font-size: 12px;
+}
+
+.document-table th {
+    background: var(--primary);
+    color: white;
+}
+
+.document-table th,
+.document-table td {
+    padding: 8px;
+    font-size: 11px;
+    border: 1px solid #d7dee5;
+}
+
+.document-footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+}
+
+.signature-area {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 55px;
+}
+
+.signature-line {
+    width: 190px;
+    padding-top: 8px;
+    border-top: 1px solid #333;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .container,
+    .container-fluid,
+    .page-container {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 650px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1,
+    .page-header h2 {
+        font-size: 21px;
+    }
+
+    .card-body {
+        padding: 14px;
+    }
+
+    .document-meta {
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   PRINT RULES
+   ========================================================= */
+
+@page {
+    size: A4 portrait;
+    margin: 10mm;
+}
+
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 10pt;
+    }
+
+    .no-print,
+    nav,
+    .sidebar,
+    .navbar,
+    .page-header .btn,
+    button,
+    .btn,
+    form {
+        display: none !important;
+    }
+
+    .print-document {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .card {
+        box-shadow: none;
+        border: none;
+    }
+
+    table {
+        page-break-inside: auto;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    .document-footer,
+    .signature-area {
+        page-break-inside: avoid;
+    }
+
+    a {
+        color: black;
+        text-decoration: none;
+    }
+}
+/* =========================================================
+   AW SOLAR ACCESSORIES - PROFESSIONAL DOCUMENT DESIGN
+   Shared quotation and bill print system
+   ========================================================= */
+
+.aw-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.aw-status-panel {
+    margin-bottom: 20px;
+}
+
+.aw-convert-panel {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.aw-convert-panel small {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+}
+
+.aw-document {
+    width: 210mm;
+    min-height: 297mm;
+    box-sizing: border-box;
+    margin: 20px auto;
+    padding: 7mm;
+    background: #fff;
+    color: #20242b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 16px rgba(0,0,0,.12);
+}
+
+.aw-company-header {
+    border-top: 5px solid #a80000;
+    border-bottom: 2px solid #a80000;
+    padding: 7px 2px 8px;
+}
+
+.aw-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.aw-brand-mark {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border: 3px solid #a80000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #a80000;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.aw-brand-text {
+    flex: 1;
+}
+
+.aw-company-name {
+    color: #b00000;
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: .4px;
+}
+
+.aw-company-name span {
+    color: #20242b;
+}
+
+.aw-tagline {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    color: #444;
+}
+
+.aw-company-address {
+    text-align: center;
+    margin-top: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.aw-contact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 7px;
+}
+
+.aw-contact-box {
+    background: #a80000;
+    color: white;
+    border-radius: 5px;
+    padding: 5px 9px;
+    line-height: 1.35;
+    font-size: 10px;
+}
+
+.aw-contact-box strong {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.aw-contact-box span {
+    display: block;
+    font-weight: 700;
+}
+
+.aw-document-heading {
+    margin: 7px 0;
+    text-align: center;
+}
+
+.aw-document-heading span {
+    display: inline-block;
+    min-width: 55%;
+    padding: 6px 24px;
+    background: #a80000;
+    color: white;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.aw-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1.5px solid #b00000;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.aw-info-column {
+    padding: 7px 10px;
+    min-width: 0;
+}
+
+.aw-info-column + .aw-info-column {
+    border-left: 1.5px solid #b00000;
+}
+
+.aw-info-label {
+    color: #a80000;
+    font-size: 10px;
+    font-weight: 900;
+    border-bottom: 1px solid #e7baba;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+    letter-spacing: .5px;
+}
+
+.aw-info-line {
+    display: flex;
+    gap: 5px;
+    margin: 3px 0;
+    line-height: 1.3;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.aw-info-line strong {
+    flex: 0 0 auto;
+}
+
+.aw-items-section {
+    width: 100%;
+}
+
+.aw-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.aw-items-table th {
+    background: #a80000;
+    color: white;
+    border: 1px solid #850000;
+    padding: 7px 5px;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.aw-items-table td {
+    border: 1px solid #777;
+    padding: 5px 6px;
+    font-size: 10px;
+    line-height: 1.25;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.aw-items-table tbody tr {
+    height: 7mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.aw-number-col {
+    width: 7%;
+}
+
+.aw-qty-col {
+    width: 15%;
+}
+
+.aw-price-col {
+    width: 20%;
+}
+
+.aw-amount-col {
+    width: 21%;
+}
+
+.aw-center {
+    text-align: center;
+}
+
+.aw-money {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.aw-item-total {
+    font-weight: 700;
+}
+
+.aw-item-sub {
+    display: block;
+    color: #555;
+    font-size: 8px;
+    margin-top: 1px;
+}
+
+.aw-empty-row {
+    text-align: center;
+    padding: 12px !important;
+}
+
+.aw-bottom-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 9px;
+    align-items: start;
+}
+
+.aw-notes {
+    border: 1px solid #b00000;
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 9px;
+    line-height: 1.35;
+}
+
+.aw-section-heading {
+    color: #a80000;
+    font-weight: 900;
+    font-size: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e6baba;
+}
+
+.aw-notes ul {
+    margin: 5px 0 0;
+    padding-left: 15px;
+}
+
+.aw-notes li {
+    margin: 3px 0;
+}
+
+.aw-extra-notes {
+    border-top: 1px solid #ddd;
+    padding-top: 5px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.aw-totals {
+    border: 1px solid #b00000;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.aw-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border-bottom: 1px solid #e4baba;
+    font-size: 10px;
+}
+
+.aw-total-row:last-child {
+    border-bottom: none;
+}
+
+.aw-total-row strong {
+    white-space: nowrap;
+}
+
+.aw-grand-total {
+    background: #a80000;
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.aw-document-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.aw-thank-you {
+    color: #a80000;
+    font-size: 19px;
+    font-weight: 800;
+    font-style: italic;
+    max-width: 60%;
+}
+
+.aw-signature {
+    width: 185px;
+    text-align: center;
+    font-size: 9px;
+}
+
+.aw-signature-line {
+    border-top: 1px solid #222;
+    margin-bottom: 5px;
+}
+
+.aw-signature strong,
+.aw-signature span {
+    display: block;
+}
+
+.aw-signature span {
+    color: #a80000;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.aw-document-bottom {
+    border-top: 2px solid #a80000;
+    margin-top: 9px;
+    padding-top: 5px;
+    text-align: center;
+    color: #555;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+/* Screen sizing */
+@media screen {
+    .aw-document {
+        max-width: calc(100% - 20px);
+    }
+}
+
+/* A4 PRINT CONTROL */
+@page {
+    size: A4 portrait;
+    margin: 7mm;
+}
+
+@media print {
+    html,
+    body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .print-document,
+    .print-document * {
+        visibility: visible !important;
+    }
+
+    .aw-document {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 196mm !important;
+        min-height: 283mm !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        font-size: 9px;
+    }
+
+    .no-print,
+    nav,
+    .sidebar,
+    .navbar,
+    button,
+    .btn,
+    form {
+        display: none !important;
+    }
+
+    .aw-company-header,
+    .aw-document-heading,
+    .aw-information,
+    .aw-items-section,
+    .aw-bottom-section,
+    .aw-document-footer,
+    .aw-document-bottom {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .aw-items-table {
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .aw-items-table thead {
+        display: table-header-group;
+    }
+
+    .aw-items-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .aw-items-table th {
+        background: #a80000 !important;
+        color: white !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .aw-contact-box,
+    .aw-grand-total,
+    .aw-document-heading span {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    a {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+}
+
+/* =========================================================
+   AW DOCUMENT DESIGN - READABILITY REFINEMENTS
+   ========================================================= */
+
+.aw-document {
+    font-size: 11px;
+}
+
+.aw-company-name {
+    font-size: 29px;
+}
+
+.aw-brand-mark {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    font-size: 25px;
+}
+
+.aw-tagline {
+    font-size: 12px;
+}
+
+.aw-company-address {
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.aw-contact-box {
+    font-size: 11px;
+    padding: 7px 10px;
+}
+
+.aw-contact-box strong {
+    font-size: 11px;
+}
+
+.aw-document-heading {
+    margin: 9px 0;
+}
+
+.aw-document-heading span {
+    font-size: 20px;
+    padding: 7px 28px;
+}
+
+.aw-info-column {
+    padding: 9px 11px;
+}
+
+.aw-info-label {
+    font-size: 11px;
+}
+
+.aw-info-line {
+    font-size: 11px;
+    margin: 4px 0;
+}
+
+.aw-items-table th {
+    font-size: 11px;
+    padding: 8px 6px;
+}
+
+.aw-items-table td {
+    font-size: 11px;
+    padding: 6px 7px;
+    line-height: 1.3;
+}
+
+.aw-items-table tbody tr {
+    height: 8mm;
+}
+
+.aw-item-sub {
+    font-size: 9px;
+}
+
+.aw-bottom-section {
+    margin-top: 11px;
+    gap: 12px;
+}
+
+.aw-notes {
+    font-size: 10px;
+    line-height: 1.45;
+    padding: 9px 10px;
+}
+
+.aw-section-heading {
+    font-size: 11px;
+}
+
+.aw-total-row {
+    font-size: 11px;
+    padding: 8px 10px;
+}
+
+.aw-grand-total {
+    font-size: 13px;
+}
+
+.aw-document-footer {
+    margin-top: 12mm;
+    padding-top: 10px;
+    justify-content: flex-end;
+}
+
+.aw-signature {
+    width: 210px;
+    font-size: 11px;
+}
+
+.aw-signature-line {
+    margin-bottom: 7px;
+    border-top: 1.5px solid #222;
+}
+
+.aw-signature strong {
+    font-size: 11px;
+}
+
+.aw-signature span {
+    font-size: 10px;
+}
+
+.aw-document-bottom {
+    margin-top: 10px;
+    font-size: 9px;
+}
+
+/* PRINT-SPECIFIC READABILITY */
+@media print {
+
+    .aw-document {
+        width: 196mm !important;
+        min-height: 283mm !important;
+        height: auto !important;
+        font-size: 11px !important;
+    }
+
+    .aw-items-table tbody tr {
+        height: 8mm !important;
+    }
+
+    .aw-document-footer {
+        margin-top: 12mm !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .aw-bottom-section,
+    .aw-information,
+    .aw-company-header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+/* =========================================================
+   AW BILL INVOICE — SINGLE PAGE A4 PRINT OVERRIDES
+   These rules apply only to bill invoices.
+   ========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 5mm;
+    }
+
+    /* Reset the shared document layout */
+    .aw-document.aw-bill-document {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+
+        display: block !important;
+
+        width: 200mm !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        height: auto !important;
+
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 3mm !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+
+        background: #fff !important;
+        color: #20242b !important;
+        box-shadow: none !important;
+    }
+
+    /* Company header */
+    .aw-bill-document .aw-company-header {
+        padding: 4px 2px 5px !important;
+        border-top-width: 4px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-bill-document .aw-brand {
+        gap: 9px !important;
+    }
+
+    .aw-bill-document .aw-brand-mark {
+        width: 47px !important;
+        height: 47px !important;
+        flex-basis: 47px !important;
+        font-size: 21px !important;
+    }
+
+    .aw-bill-document .aw-company-name {
+        font-size: 27px !important;
+        line-height: 1.05 !important;
+    }
+
+    .aw-bill-document .aw-tagline {
+        font-size: 11px !important;
+        margin-top: 2px !important;
+    }
+
+    .aw-bill-document .aw-company-address {
+        font-size: 11px !important;
+        margin-top: 4px !important;
+        line-height: 1.2 !important;
+    }
+
+    .aw-bill-document .aw-contact-row {
+        margin-top: 5px !important;
+        gap: 7px !important;
+    }
+
+    .aw-bill-document .aw-contact-box {
+        padding: 4px 7px !important;
+        font-size: 10.5px !important;
+        line-height: 1.2 !important;
+    }
+
+    .aw-bill-document .aw-contact-box strong {
+        font-size: 10.5px !important;
+    }
+
+    /* Invoice heading */
+    .aw-bill-document .aw-document-heading {
+        margin: 5px 0 !important;
+    }
+
+    .aw-bill-document .aw-document-heading span {
+        font-size: 18px !important;
+        padding: 5px 22px !important;
+    }
+
+    .aw-bill-document .aw-bill-status {
+        font-size: 11px !important;
+        margin: 3px 0 !important;
+    }
+
+    /* Customer and invoice details */
+    .aw-bill-document .aw-information {
+        margin-bottom: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-bill-document .aw-info-column {
+        padding: 5px 8px !important;
+    }
+
+    .aw-bill-document .aw-info-label {
+        font-size: 11px !important;
+        padding-bottom: 3px !important;
+        margin-bottom: 3px !important;
+    }
+
+    .aw-bill-document .aw-info-line {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        margin: 2px 0 !important;
+    }
+
+    /* Product table */
+    .aw-bill-document .aw-items-section {
+        width: 100% !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    .aw-bill-document .aw-items-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+
+    .aw-bill-document .aw-items-table th {
+        font-size: 11px !important;
+        padding: 5px 4px !important;
+        line-height: 1.15 !important;
+    }
+
+    .aw-bill-document .aw-items-table td {
+        font-size: 11px !important;
+        padding: 3px 5px !important;
+        line-height: 1.15 !important;
+        vertical-align: middle !important;
+    }
+
+    .aw-bill-document .aw-items-table tbody tr {
+        height: 7mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-bill-document .aw-item-sub {
+        font-size: 9.5px !important;
+        margin-top: 1px !important;
+    }
+
+    /* Payment information and totals */
+    .aw-bill-document .aw-bottom-section {
+        margin-top: 6px !important;
+        gap: 8px !important;
+        align-items: start !important;
+
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    .aw-bill-document .aw-notes {
+        padding: 6px 8px !important;
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
+    }
+
+    .aw-bill-document .aw-section-heading {
+        font-size: 11px !important;
+        padding-bottom: 3px !important;
+    }
+
+    .aw-bill-document .aw-notes ul {
+        margin-top: 3px !important;
+    }
+
+    .aw-bill-document .aw-notes li {
+        margin: 2px 0 !important;
+    }
+
+    .aw-bill-document .aw-extra-notes {
+        margin-top: 4px !important;
+        padding-top: 4px !important;
+    }
+
+    .aw-bill-document .aw-totals {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-bill-document .aw-total-row {
+        font-size: 11px !important;
+        padding: 5px 8px !important;
+    }
+
+    .aw-bill-document .aw-grand-total {
+        font-size: 13px !important;
+    }
+
+    /* Payment ledger */
+    .aw-bill-document .aw-payment-print {
+        margin-top: 6px !important;
+        padding: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-bill-document .aw-payment-print-title {
+        font-size: 11px !important;
+        margin-bottom: 3px !important;
+    }
+
+    .aw-bill-document .aw-payment-print table {
+        font-size: 10px !important;
+    }
+
+    .aw-bill-document .aw-payment-print th,
+    .aw-bill-document .aw-payment-print td {
+        font-size: 10px !important;
+        padding: 2px 4px !important;
+    }
+
+    /* Authorized signature */
+    .aw-bill-document .aw-document-footer {
+        margin-top: 5mm !important;
+        padding-top: 4px !important;
+        justify-content: flex-end !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-bill-document .aw-signature {
+        width: 190px !important;
+        font-size: 11px !important;
+    }
+
+    .aw-bill-document .aw-signature-line {
+        margin-bottom: 4px !important;
+    }
+
+    .aw-bill-document .aw-signature strong {
+        font-size: 11px !important;
+    }
+
+    .aw-bill-document .aw-signature span {
+        font-size: 10px !important;
+    }
+
+    /* Remove unnecessary bottom strip */
+    .aw-bill-document .aw-document-bottom {
+        display: none !important;
+    }
+}
+
+
+ 
+/* QUOTATION-ONLY A4 PRINT LAYOUT */
+@media print {
+    .aw-document.aw-quotation-document {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        width: 196mm !important;
+        max-width: 196mm !important;
+        min-height: 283mm !important;
+        height: auto !important;
+
+        box-sizing: border-box !important;
+        margin: 0 auto !important;
+        padding: 7mm !important;
+
+        box-shadow: none !important;
+        border: none !important;
+    }
+}
+/* =========================================================
+   AW DOCUMENTS — COMPACT A5 PORTRAIT PRINT DESIGN
+   Applies to quotations and sales invoices only.
+   ========================================================= */
+
+@media print {
+
+    @page {
+        size: A5 portrait;
+        margin: 4mm;
+    }
+
+    .aw-document {
+        width: 140mm !important;
+        max-width: 140mm !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        padding: 2mm !important;
+        box-sizing: border-box !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9.5px !important;
+        line-height: 1.15 !important;
+        color: #20242b !important;
+        background: #fff !important;
+        box-shadow: none !important;
+    }
+
+    .aw-company-header {
+        padding: 3px 2px 4px !important;
+        border-top-width: 3px !important;
+        border-bottom-width: 1.5px !important;
+    }
+
+    .aw-brand {
+        gap: 7px !important;
+    }
+
+    .aw-brand-mark {
+        width: 38px !important;
+        height: 38px !important;
+        flex-basis: 38px !important;
+        font-size: 19px !important;
+    }
+
+    .aw-company-name {
+        font-size: 23px !important;
+        line-height: 1.05 !important;
+        font-weight: 900 !important;
+    }
+
+    .aw-tagline {
+        font-size: 9px !important;
+        margin-top: 1px !important;
+    }
+
+    .aw-company-address {
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        margin-top: 3px !important;
+        line-height: 1.15 !important;
+    }
+
+    .aw-contact-row {
+        margin-top: 3px !important;
+        gap: 5px !important;
+    }
+
+    .aw-contact-box {
+        padding: 3px 5px !important;
+        font-size: 9px !important;
+        line-height: 1.15 !important;
+        font-weight: 700 !important;
+    }
+
+    .aw-contact-box strong {
+        font-size: 9px !important;
+        font-weight: 900 !important;
+    }
+
+    .aw-document-heading {
+        margin: 4px 0 !important;
+    }
+
+    .aw-document-heading span {
+        min-width: 50% !important;
+        padding: 4px 15px !important;
+        font-size: 15px !important;
+        letter-spacing: .7px !important;
+    }
+
+    .aw-bill-status {
+        font-size: 9px !important;
+        margin: 2px 0 !important;
+    }
+
+    .aw-information {
+        grid-template-columns: 1fr 1fr !important;
+        margin-bottom: 4px !important;
+        border-radius: 3px !important;
+    }
+
+    .aw-info-column {
+        padding: 4px 6px !important;
+    }
+
+    .aw-info-label {
+        font-size: 9px !important;
+        padding-bottom: 2px !important;
+        margin-bottom: 2px !important;
+        font-weight: 900 !important;
+    }
+
+    .aw-info-line {
+        font-size: 9px !important;
+        line-height: 1.15 !important;
+        margin: 2px 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aw-items-section {
+        width: 100% !important;
+    }
+
+    .aw-items-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+
+    .aw-items-table th {
+        font-size: 9px !important;
+        padding: 3px 2px !important;
+        line-height: 1.1 !important;
+    }
+
+    .aw-items-table td {
+        font-size: 9px !important;
+        padding: 2px 3px !important;
+        line-height: 1.12 !important;
+        vertical-align: middle !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aw-items-table tbody tr {
+        height: 5.5mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-item-sub {
+        font-size: 8px !important;
+        line-height: 1.1 !important;
+        margin-top: 1px !important;
+    }
+
+    .aw-bottom-section {
+        margin-top: 5px !important;
+        gap: 6px !important;
+        align-items: start !important;
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .aw-notes {
+        padding: 4px 6px !important;
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+        border-radius: 3px !important;
+    }
+
+    .aw-section-heading {
+        font-size: 9px !important;
+        padding-bottom: 2px !important;
+        font-weight: 900 !important;
+    }
+
+    .aw-notes ul {
+        margin-top: 2px !important;
+        padding-left: 13px !important;
+    }
+
+    .aw-notes li {
+        margin: 1px 0 !important;
+    }
+
+    .aw-extra-notes {
+        margin-top: 3px !important;
+        padding-top: 3px !important;
+    }
+
+    .aw-totals {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-total-row {
+        font-size: 9px !important;
+        padding: 3px 5px !important;
+        line-height: 1.15 !important;
+    }
+
+    .aw-grand-total {
+        font-size: 11px !important;
+        font-weight: 900 !important;
+    }
+
+    .aw-payment-print {
+        margin-top: 4px !important;
+        padding: 4px !important;
+        font-size: 8px !important;
+    }
+
+    .aw-payment-print-title {
+        font-size: 9px !important;
+        margin-bottom: 2px !important;
+    }
+
+    .aw-payment-print table {
+        width: 100% !important;
+        font-size: 8px !important;
+    }
+
+    .aw-payment-print th,
+    .aw-payment-print td {
+        font-size: 8px !important;
+        padding: 2px 3px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .aw-document-footer {
+        margin-top: 4mm !important;
+        padding-top: 3px !important;
+        gap: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-signature {
+        width: 150px !important;
+        font-size: 9px !important;
+    }
+
+    .aw-signature-line {
+        margin-bottom: 3px !important;
+    }
+
+    .aw-signature strong {
+        font-size: 9px !important;
+    }
+
+    .aw-signature span {
+        font-size: 8px !important;
+    }
+
+    .aw-document-bottom {
+        display: block !important;
+        margin-top: 4px !important;
+        font-size: 8px !important;
+    }
+
+    .aw-company-header,
+    .aw-information,
+    .aw-document-heading {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-items-table thead {
+        display: table-header-group !important;
+    }
+
+    .aw-items-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .aw-items-table th,
+    .aw-grand-total,
+    .aw-document-heading span {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    a {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+}

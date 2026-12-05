@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW Solar Accessories | Products</title>
+</head>
+
+<body>
+
+    <h1>AW Solar Accessories</h1>
+    <h2>Product Management</h2>
+
+    <a href="{% url 'product_create' %}">Add New Product</a>
+
+    <hr>
+
+    <h3>Product List</h3>
+
+    {% if products %}
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Product Name</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.sku|default:"N/A" }}</td>
+            <td>{{ product.category|default:"N/A" }}</td>
+            <td>
+                {% if product.is_active %}
+                Active
+                {% else %}
+                Inactive
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'product_edit' product.pk %}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+    <p>No products have been added yet.</p>
+    {% endif %}
+
+</body>
+
+</html>

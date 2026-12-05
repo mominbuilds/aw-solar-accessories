@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Sale | AW Solar Accessories</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #17365d;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #17365d;
+            font-size: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd3dc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .items-table th,
+        .items-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #e5e9ef;
+            text-align: left;
+        }
+
+        .items-table th {
+            background: #eef2f7;
+        }
+
+        .items-table input,
+        .items-table select {
+            min-width: 100px;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 25px;
+            color: #147d50;
+        }
+
+        button,
+        .back-link {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #176b45;
+            color: white;
+        }
+
+        .add-btn {
+            background: #e8eef8;
+            color: #17365d;
+            margin-top: 15px;
+        }
+
+        .back-link {
+            background: #e9ecef;
+            color: #333;
+            margin-right: 10px;
+        }
+
+        .delete-btn {
+            background: #fce8e8;
+            color: #b42318;
+            padding: 8px 10px;
+        }
+
+        .error {
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        .errorlist {
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        .help {
+            color: #687586;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .summary {
+            background: #f1f8f4;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .customer-section {
+            background: #f5f7fa;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .items-table {
+                font-size: 12px;
+            }
+
+            .items-table th,
+            .items-table td {
+                padding: 6px 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Create New Sale</h1>
+        <p>Enter the customer details and products being sold.</p>
+
+        {% if messages %}
+        {% for message in messages %}
+        <p class="error">{{ message }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <h2>Sale Information</h2>
+
+            <div class="customer-section">
+
+                <h2>Customer Information</h2>
+
+                <p class="help">
+                    Select a registered customer, enter a new customer name,
+                    or leave both fields empty for a walk-in sale.
+                </p>
+
+                <div class="field">
+                    <label for="{{ form.customer.id_for_label }}">
+                        Select Existing Customer
+                    </label>
+
+                    {{ form.customer }}
+                    {{ form.customer.errors }}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.customer_name.id_for_label }}">
+                        Customer Name (Optional)
+                    </label>
+
+                    {{ form.customer_name }}
+                    {{ form.customer_name.errors }}
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="{{ form.sale_date.id_for_label }}">
+                    Sale Date & Time
+                </label>
+
+                {{ form.sale_date }}
+                {{ form.sale_date.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.notes.id_for_label }}">
+                    Notes
+                </label>
+
+                {{ form.notes }}
+                {{ form.notes.errors }}
+            </div>
+
+            <h2>Products Sold</h2>
+
+            <p class="help">
+                Select products currently available in inventory.
+                Enter the actual selling price for each product.
+            </p>
+
+            {{ formset.management_form }}
+
+            {% if formset.non_form_errors %}
+            <div class="error">
+                {{ formset.non_form_errors }}
+            </div>
+            {% endif %}
+
+            <table class="items-table" id="items-table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Selling Price (Rs.)</th>
+                        <th>Line Total (Rs.)</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+
+                <tbody id="items-body">
+
+                    {% for item_form in formset %}
+                    <tr class="item-row">
+
+                        {% for hidden in item_form.hidden_fields %}
+                        {{ hidden }}
+                        {% endfor %}
+
+                        <td>
+                            {{ item_form.product }}
+                            {{ item_form.product.errors }}
+                        </td>
+
+                        <td>
+                            {{ item_form.quantity }}
+                            {{ item_form.quantity.errors }}
+                        </td>
+
+                        <td>
+                            {{ item_form.selling_price }}
+                            {{ item_form.selling_price.errors }}
+                        </td>
+
+                        <td class="line-total">Rs. 0.00</td>
+
+                        <td>
+                            {% if item_form.DELETE %}
+                            {{ item_form.DELETE }}
+
+                            <button type="button" class="delete-btn">
+                                Remove
+                            </button>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <button type="button" class="add-btn" id="add-item">
+                + Add Another Product
+            </button>
+
+            <div class="summary">
+
+                <div class="total">
+                    Total Sale: Rs. <span id="grand-total">0.00</span>
+                </div>
+
+                <p class="help">
+                    This is the expected revenue. Final profit is calculated
+                    using the product's recorded average cost.
+                </p>
+
+            </div>
+
+            <br>
+
+            <a href="{% url 'sale_history' %}" class="back-link">
+                Back to Sales
+            </a>
+
+            <button type="submit" class="save-btn">
+                Save Sale as Draft
+            </button>
+
+        </form>
+
+        <br><br>
+
+        <a href="{% url 'customer_list' %}">
+            Manage Customers
+        </a>
+
+    </div>
+
+    <script>
+
+        const itemsBody = document.getElementById("items-body");
+        const addButton = document.getElementById("add-item");
+        const totalForms = document.getElementById("id_items-TOTAL_FORMS");
+        const grandTotal = document.getElementById("grand-total");
+
+
+        function calculateTotals() {
+
+            let total = 0;
+
+            document.querySelectorAll(".item-row").forEach(row => {
+
+                const quantityInput = row.querySelector(
+                    'input[name$="-quantity"]'
+                );
+
+                const priceInput = row.querySelector(
+                    'input[name$="-selling_price"]'
+                );
+
+                const deleteInput = row.querySelector(
+                    'input[name$="-DELETE"]'
+                );
+
+                let lineTotal = 0;
+
+                if (
+                    !(deleteInput && deleteInput.checked) &&
+                    quantityInput &&
+                    priceInput
+                ) {
+
+                    const quantity = parseFloat(quantityInput.value) || 0;
+                    const price = parseFloat(priceInput.value) || 0;
+
+                    lineTotal = quantity * price;
+                }
+
+                row.querySelector(".line-total").textContent =
+                    "Rs. " + lineTotal.toFixed(2);
+
+                total += lineTotal;
+
+            });
+
+            grandTotal.textContent = total.toFixed(2);
+
+        }
+
+
+        function attachRowEvents(row) {
+
+            row.querySelectorAll("input, select").forEach(input => {
+
+                input.addEventListener("input", calculateTotals);
+                input.addEventListener("change", calculateTotals);
+
+            });
+
+            const deleteButton = row.querySelector(".delete-btn");
+
+            if (deleteButton) {
+
+                deleteButton.addEventListener("click", () => {
+
+                    const deleteInput = row.querySelector(
+                        'input[name$="-DELETE"]'
+                    );
+
+                    if (deleteInput) {
+
+                        deleteInput.checked = true;
+                        row.style.display = "none";
+
+                        calculateTotals();
+
+                    }
+
+                });
+
+            }
+
+        }
+
+
+        document.querySelectorAll(".item-row").forEach(attachRowEvents);
+
+
+        addButton.addEventListener("click", () => {
+
+            const formIndex = parseInt(totalForms.value);
+
+            const firstRow = itemsBody.querySelector(".item-row");
+
+            const newRow = firstRow.cloneNode(true);
+
+            newRow.innerHTML = newRow.innerHTML.replace(
+                /items-\d+-/g,
+                `items-${formIndex}-`
+            );
+
+            newRow.querySelectorAll("input, select").forEach(input => {
+
+                if (input.type === "checkbox") {
+                    input.checked = false;
+                } else {
+                    input.value = "";
+                }
+
+            });
+
+            newRow.style.display = "";
+
+            itemsBody.appendChild(newRow);
+
+            totalForms.value = formIndex + 1;
+
+            attachRowEvents(newRow);
+            calculateTotals();
+
+        });
+
+
+        calculateTotals();
+
+    </script>
+
+</body>
+
+</html>

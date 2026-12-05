@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW Solar Accessories | Customer Details</title>
+</head>
+
+<body>
+
+    <h1>AW Solar Accessories</h1>
+    <h2>Customer Details</h2>
+
+    <hr>
+
+    <h3>{{ customer.name }}</h3>
+
+    <p><strong>Phone:</strong> {{ customer.phone|default:"N/A" }}</p>
+
+    <p><strong>Email:</strong> {{ customer.email|default:"N/A" }}</p>
+
+    <p><strong>Address:</strong> {{ customer.address|default:"N/A" }}</p>
+
+    <p><strong>Notes:</strong> {{ customer.notes|default:"N/A" }}</p>
+
+    <p>
+        <strong>Status:</strong>
+        {% if customer.is_active %}
+        Active
+        {% else %}
+        Inactive
+        {% endif %}
+    </p>
+
+    <hr>
+
+    <h3>Sales History</h3>
+
+    {% for sale in customer.sales.all %}
+    <p>
+        <a href="{% url 'sale_detail' sale.pk %}">
+            Sale #{{ sale.pk }}
+        </a>
+    </p>
+    {% empty %}
+    <p>No sales recorded for this customer.</p>
+    {% endfor %}
+
+    <hr>
+
+    <a href="{% url 'customer_edit' customer.pk %}">Edit Customer</a>
+
+    <br><br>
+
+    <a href="{% url 'customer_list' %}">Back to Customer List</a>
+
+</body>
+
+</html>

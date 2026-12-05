@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | AW Solar Accessories</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: #263b50;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #172a3a;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #2878c8;
+        }
+
+        .card h3 {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .card .value {
+            font-size: 25px;
+            font-weight: bold;
+            color: #263238;
+        }
+
+        .card.blue {
+            border-left-color: #2878c8;
+        }
+
+        .card.green {
+            border-left-color: #20a464;
+        }
+
+        .card.orange {
+            border-left-color: #e99a24;
+        }
+
+        .card.red {
+            border-left-color: #dc4545;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th,
+        td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f7f9fb;
+            color: #555;
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .in-stock {
+            background: #e3f7eb;
+            color: #16834b;
+        }
+
+        .low-stock {
+            background: #fff2d8;
+            color: #b87912;
+        }
+
+        .out-stock {
+            background: #fde7e7;
+            color: #c83232;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #888;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div>
+                <h1>📦 Inventory Management</h1>
+                <p>Monitor your products, available stock and inventory value.</p>
+            </div>
+
+            <a href="{% url 'dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+
+        <!-- Inventory Summary -->
+
+        <div class="summary-grid">
+
+            <div class="card blue">
+                <h3>Total Products</h3>
+                <div class="value">{{ total_products }}</div>
+            </div>
+
+            <div class="card green">
+                <h3>Total Stock Quantity</h3>
+                <div class="value">{{ total_stock_quantity|floatformat:2 }}</div>
+            </div>
+
+            <div class="card blue">
+                <h3>Total Inventory Value</h3>
+                <div class="value">Rs. {{ total_stock_value|floatformat:2 }}</div>
+            </div>
+
+            <div class="card red">
+                <h3>Out of Stock</h3>
+                <div class="value">{{ out_of_stock }}</div>
+            </div>
+
+            <div class="card orange">
+                <h3>Low Stock</h3>
+                <div class="value">{{ low_stock }}</div>
+            </div>
+
+        </div>
+
+
+        <!-- Product Inventory Table -->
+
+        <div class="section">
+
+            <div class="section-header">
+                <h2>Product Stock Details</h2>
+                <p>Current available quantity and estimated stock value.</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Available Stock</th>
+                            <th>Average Cost</th>
+                            <th>Stock Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in products %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                <strong>{{ product.name }}</strong>
+                            </td>
+
+                            <td>
+                                {{ product.sku|default:"—" }}
+                            </td>
+
+                            <td>
+                                {{ product.category }}
+                            </td>
+
+                            <td>
+                                {{ product.stock_quantity|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                Rs. {{ product.average_cost|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    Rs. {{ product.stock_value|floatformat:2 }}
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                {% if product.stock_quantity == 0 %}
+
+                                <span class="status out-stock">
+                                    Out of Stock
+                                </span>
+
+                                {% elif product.stock_quantity <= 5 %} <span class="status low-stock">
+                                    Low Stock
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="status in-stock">
+                                        In Stock
+                                    </span>
+
+                                    {% endif %}
+
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="empty">
+                                No active products found. Add products to see your inventory.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            AW Solar Accessories | Inventory Management System
+        </div>
+
+    </div>
+
+</body>
+
+</html>

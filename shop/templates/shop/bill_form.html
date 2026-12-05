@@ -1,0 +1,814 @@
+﻿{% extends "shop/base.html" %}
+
+{% block title %}{{ title }} | AW Solar Accessories{% endblock %}
+
+{% block header_title %}
+{{ title }}
+{% endblock %}
+
+{% block extra_head %}
+<style>
+    .bill-page {
+        max-width: 1250px;
+        margin: auto;
+    }
+
+    .bill-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .bill-header h1 {
+        margin: 0;
+        font-size: 26px;
+        color: #153d2c;
+    }
+
+    .bill-header p {
+        color: #75847b;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .section-card {
+        background: white;
+        border: 1px solid #e3eae5;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 15px rgba(30, 60, 40, 0.05);
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e8eee9;
+    }
+
+    .section-number {
+        width: 34px;
+        height: 34px;
+        background: #e9f5ee;
+        color: #176b45;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    .section-title h2 {
+        margin: 0;
+        font-size: 17px;
+        color: #153d2c;
+    }
+
+    .section-title p {
+        margin: 4px 0 0;
+        color: #829087;
+        font-size: 12px;
+    }
+
+    .fields-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .field {
+        min-width: 0;
+    }
+
+    .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+        color: #34483b;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #dce5de;
+        border-radius: 7px;
+        font-size: 13px;
+        background: white;
+        box-sizing: border-box;
+    }
+
+    .field textarea {
+        min-height: 90px;
+    }
+
+    .field-error {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .product-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .product-toolbar p {
+        color: #78877d;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .product-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #e3eae5;
+        border-radius: 9px;
+    }
+
+    .product-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+    }
+
+    .product-table th {
+        background: #153d2c;
+        color: white;
+        padding: 14px 10px;
+        font-size: 12px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .product-table td {
+        padding: 10px;
+        border-bottom: 1px solid #edf1ee;
+        vertical-align: top;
+    }
+
+    .product-table input,
+    .product-table select,
+    .product-table textarea {
+        width: 100%;
+        min-width: 80px;
+        padding: 9px;
+        border: 1px solid #dce5de;
+        border-radius: 6px;
+        font-size: 12px;
+        box-sizing: border-box;
+    }
+
+    .product-table textarea {
+        min-height: 38px;
+    }
+
+    .row-number {
+        font-weight: bold;
+        color: #176b45;
+        text-align: center;
+    }
+
+    .line-total {
+        font-weight: bold;
+        color: #176b45;
+        white-space: nowrap;
+        padding-top: 17px !important;
+    }
+
+    .hidden-form-fields {
+        display: none;
+    }
+
+    .remove-row {
+        background: #fdebed;
+        color: #c03945;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 10px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .add-row-btn {
+        background: #e9f5ee;
+        color: #176b45;
+        border: 1px solid #cce5d5;
+        padding: 10px 16px;
+        border-radius: 7px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .financial-area {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .financial-box {
+        width: 100%;
+        max-width: 420px;
+        background: #f7faf8;
+        border: 1px solid #e3eae5;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .financial-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 14px;
+        font-size: 13px;
+    }
+
+    .financial-row input {
+        width: 145px;
+        padding: 9px;
+        border: 1px solid #dce5de;
+        border-radius: 6px;
+        text-align: right;
+        box-sizing: border-box;
+    }
+
+    .financial-total {
+        border-top: 2px solid #176b45;
+        padding-top: 15px;
+        margin-top: 15px;
+        font-size: 19px;
+        font-weight: bold;
+        color: #176b45;
+    }
+
+    .action-btn {
+        border: none;
+        border-radius: 7px;
+        padding: 13px 22px;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .save-btn {
+        background: #176b45;
+        color: white;
+    }
+
+    .cancel-btn {
+        background: #edf1ee;
+        color: #34483b;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 20px 0 35px;
+    }
+
+    .error-box {
+        background: #fff0f0;
+        border: 1px solid #f3c4c4;
+        color: #b02a37;
+        padding: 14px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+        .fields-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-card {
+            padding: 16px;
+        }
+
+        .full-width {
+            grid-column: auto;
+        }
+
+        .financial-box {
+            max-width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="bill-page">
+
+    <div class="bill-header">
+        <div>
+            <h1>{{ title }}</h1>
+            <p>Create or update a draft customer invoice.</p>
+        </div>
+
+        <a href="{% url 'bill_list' %}" class="action-btn cancel-btn">
+            &larr; Back to Bills
+        </a>
+    </div>
+
+    {% if form.non_field_errors or formset.non_form_errors %}
+    <div class="error-box">
+        {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+        {% endfor %}
+
+        {% for error in formset.non_form_errors %}
+            <div>{{ error }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" id="billForm" data-document-form="bill">
+        {% csrf_token %}
+
+        <div class="section-card">
+
+            <div class="section-title">
+                <div class="section-number">01</div>
+                <div>
+                    <h2>Customer Information</h2>
+                    <p>Select an existing customer or enter details manually.</p>
+                </div>
+            </div>
+
+            <div class="fields-grid">
+
+                {% for field in form %}
+                    {% if field.name == "customer" or field.name == "customer_name" or field.name == "customer_phone" or field.name == "customer_address" %}
+
+                        <div class="field {% if field.name == 'customer_address' %}full-width{% endif %}">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="section-card">
+
+            <div class="section-title">
+                <div class="section-number">02</div>
+                <div>
+                    <h2>Bill Information</h2>
+                    <p>Set the invoice date and basic details.</p>
+                </div>
+            </div>
+
+            <div class="fields-grid">
+
+                {% for field in form %}
+                    {% if field.name == "bill_date" %}
+
+                        <div class="field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="section-card">
+
+            <div class="section-title">
+                <div class="section-number">03</div>
+                <div>
+                    <h2>Products & Services</h2>
+                    <p>Add catalogue products or enter custom items.</p>
+                </div>
+            </div>
+
+            {{ formset.management_form }}
+
+            <div class="product-toolbar">
+                <p>Enter the quantity and selling price for each item.</p>
+
+                <button type="button" class="add-row-btn" id="addProduct">
+                    + Add Product
+                </button>
+            </div>
+
+            <div class="product-table-wrapper">
+
+                <table class="product-table">
+
+                    <thead>
+                        <tr>
+                            <th style="width:45px;">#</th>
+
+                            {% for field in formset.empty_form.visible_fields %}
+                                {% if field.name != "DELETE" %}
+                                    <th>{{ field.label }}</th>
+                                {% endif %}
+                            {% endfor %}
+
+                            <th>Line Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productRows">
+
+                        {% for item_form in formset %}
+
+                            <tr class="product-row">
+
+                                <td class="row-number"></td>
+
+                                {% for field in item_form.visible_fields %}
+                                    {% if field.name != "DELETE" %}
+
+                                        <td>
+                                            {{ field }}
+
+                                            {% for error in field.errors %}
+                                                <div class="field-error">
+                                                    {{ error }}
+                                                </div>
+                                            {% endfor %}
+                                        </td>
+
+                                    {% endif %}
+                                {% endfor %}
+
+                                <td class="line-total">0.00</td>
+
+                                <td>
+                                    <button type="button" class="remove-row">
+                                        Remove
+                                    </button>
+                                </td>
+
+                                <td class="hidden-form-fields">
+
+                                    {% for hidden_field in item_form.hidden_fields %}
+                                        {{ hidden_field }}
+                                    {% endfor %}
+
+                                    {% if formset.can_delete %}
+                                        {{ item_form.DELETE }}
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <template id="emptyProductForm">
+
+                <tr class="product-row">
+
+                    <td class="row-number"></td>
+
+                    {% for field in formset.empty_form.visible_fields %}
+                        {% if field.name != "DELETE" %}
+                            <td>{{ field }}</td>
+                        {% endif %}
+                    {% endfor %}
+
+                    <td class="line-total">0.00</td>
+
+                    <td>
+                        <button type="button" class="remove-row">
+                            Remove
+                        </button>
+                    </td>
+
+                    <td class="hidden-form-fields">
+
+                        {% for hidden_field in formset.empty_form.hidden_fields %}
+                            {{ hidden_field }}
+                        {% endfor %}
+
+                        {% if formset.can_delete %}
+                            {{ formset.empty_form.DELETE }}
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            </template>
+
+        </div>
+
+        <div class="section-card">
+
+            <div class="section-title">
+                <div class="section-number">04</div>
+                <div>
+                    <h2>Bill Summary</h2>
+                    <p>Review the invoice amount.</p>
+                </div>
+            </div>
+
+            <div class="financial-area">
+
+                <div class="financial-box">
+
+                    <div class="financial-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotalDisplay">0.00</strong>
+                    </div>
+
+                    {% for field in form %}
+
+                        {% if field.name == "discount_amount" or field.name == "tax_amount" %}
+
+                            <div class="financial-row">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                            </div>
+
+                            {% for error in field.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                    <div class="financial-row financial-total">
+                        <span>Grand Total</span>
+                        <span id="grandTotalDisplay">0.00</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="section-card">
+
+            <div class="section-title">
+                <div class="section-number">05</div>
+                <div>
+                    <h2>Additional Notes</h2>
+                    <p>Optional instructions or information for this bill.</p>
+                </div>
+            </div>
+
+            {% for field in form %}
+
+                {% if field.name == "notes" %}
+
+                    <div class="field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        {% if not bill %}
+
+        <!-- INITIAL PAYMENT SECTION -->
+        <div class="section-card">
+
+            <div class="section-title">
+                <div class="section-number">06</div>
+                <div>
+                    <h2>Initial Payment</h2>
+                    <p>Optionally record the amount received when completing this bill.</p>
+                </div>
+            </div>
+
+            {% if payment_form.non_field_errors %}
+                <div class="error-box">
+                    {% for error in payment_form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="fields-grid">
+
+                <div class="field">
+                    <label for="{{ payment_form.amount.id_for_label }}">Amount Received</label>
+                    {{ payment_form.amount }}
+                    {% for error in payment_form.amount.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="field">
+                    <label for="{{ payment_form.payment_method.id_for_label }}">Payment Method</label>
+                    {{ payment_form.payment_method }}
+                    {% for error in payment_form.payment_method.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="field" id="initialOnlineServiceWrapper" style="display:none;">
+                    <label for="{{ payment_form.service_type.id_for_label }}">Online Payment Service</label>
+                    {{ payment_form.service_type }}
+                    {% for error in payment_form.service_type.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="field" id="initialServiceNameWrapper" style="display:none;">
+                    <label for="{{ payment_form.service_name.id_for_label }}">Bank / Service Name</label>
+                    {{ payment_form.service_name }}
+                    {% for error in payment_form.service_name.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="field" id="initialPaidFromWrapper" style="display:none;">
+                    <label for="{{ payment_form.paid_from_account.id_for_label }}">
+                        Paid From (Account/Mobile Number) *
+                    </label>
+                    {{ payment_form.paid_from_account }}
+                    {% for error in payment_form.paid_from_account.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="field" id="initialTransactionWrapper" style="display:none;">
+                    <label for="{{ payment_form.transaction_reference.id_for_label }}">Transaction Reference</label>
+                    {{ payment_form.transaction_reference }}
+                    {% for error in payment_form.transaction_reference.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="field">
+                    <label for="{{ payment_form.payment_date.id_for_label }}">Payment Date &amp; Time</label>
+                    {{ payment_form.payment_date }}
+                    {% for error in payment_form.payment_date.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="field full-width">
+                    <label for="{{ payment_form.notes.id_for_label }}">Payment Notes</label>
+                    {{ payment_form.notes }}
+                    {% for error in payment_form.notes.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <p style="margin-top:15px; color:#666; font-size:13px;">
+                Leave Amount Received blank if no payment has been received.
+                You can record payments later using Add Payment.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        {% for field in form %}
+
+            {% if field.errors %}
+
+                <div class="error-box">
+                    <strong>{{ field.label }}</strong>
+
+                    {% for error in field.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+        <div class="form-actions">
+
+            <a href="{% url 'bill_list' %}" class="action-btn cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" name="submit_action" value="draft"
+                    class="action-btn save-btn">
+                Save Draft Bill &rarr;
+            </button>
+
+            {% if not bill %}
+                <button type="submit" name="submit_action" value="complete"
+                        class="action-btn save-btn">
+                    Create &amp; Complete Bill &rarr;
+                </button>
+            {% endif %}
+
+        </div>
+
+    </form>
+
+</div>
+
+
+{% if not bill %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const amount = document.getElementById("id_amount");
+    const method = document.getElementById("id_initial_payment_method");
+    const serviceType = document.getElementById("id_initial_service_type");
+
+    const onlineWrapper = document.getElementById("initialOnlineServiceWrapper");
+    const serviceNameWrapper = document.getElementById("initialServiceNameWrapper");
+    const transactionWrapper = document.getElementById("initialTransactionWrapper");
+    const paidFromWrapper = document.getElementById("initialPaidFromWrapper");
+
+    function updatePaymentFields() {
+        const hasAmount = amount && amount.value.trim() !== "";
+        const isOnline = hasAmount && method && method.value === "ONLINE";
+        const service = serviceType ? serviceType.value : "";
+
+        onlineWrapper.style.display = isOnline ? "" : "none";
+        transactionWrapper.style.display = isOnline ? "" : "none";
+        paidFromWrapper.style.display = isOnline ? "" : "none";
+
+        serviceNameWrapper.style.display =
+            isOnline && (service === "BANK" || service === "OTHER") ? "" : "none";
+    }
+
+    if (amount) amount.addEventListener("input", updatePaymentFields);
+    if (method) method.addEventListener("change", updatePaymentFields);
+    if (serviceType) serviceType.addEventListener("change", updatePaymentFields);
+
+    updatePaymentFields();
+});
+</script>
+{% endif %}
+
+{% endblock %}

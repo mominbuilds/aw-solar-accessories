@@ -1,0 +1,403 @@
+﻿{% extends "shop/base.html" %}
+
+{% block title %}Sales & Billing | AW Solar Accessories{% endblock %}
+
+{% block header_title %}Sales & Billing{% endblock %}
+
+{% block extra_head %}
+<style>
+    .bills-page {
+        max-width: 1300px;
+        margin: auto;
+    }
+
+    .bills-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .bills-header h1 {
+        margin: 0;
+        color: #153d2c;
+        font-size: 26px;
+    }
+
+    .bills-header p {
+        color: #78877d;
+        font-size: 13px;
+        margin: 7px 0 0;
+    }
+
+    .primary-btn {
+        display: inline-block;
+        background: #176b45;
+        color: white;
+        padding: 12px 19px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .filter-card,
+    .table-card {
+        background: white;
+        border: 1px solid #e3eae5;
+        border-radius: 11px;
+        padding: 20px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 15px rgba(30,60,40,.04);
+    }
+
+    .filter-form {
+        display: flex;
+        align-items: end;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .filter-field {
+        flex: 1;
+        min-width: 190px;
+    }
+
+    .filter-field label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #34483b;
+    }
+
+    .filter-field input,
+    .filter-field select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+        border: 1px solid #dce5de;
+        border-radius: 7px;
+        font-size: 13px;
+    }
+
+    .filter-btn,
+    .reset-btn {
+        padding: 11px 17px;
+        border-radius: 7px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .filter-btn {
+        background: #153d2c;
+        color: white;
+    }
+
+    .reset-btn {
+        background: #edf1ee;
+        color: #34483b;
+    }
+
+    .table-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .table-heading h2 {
+        color: #153d2c;
+        font-size: 17px;
+        margin: 0;
+    }
+
+    .table-count {
+        color: #78877d;
+        font-size: 12px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    .bills-table {
+        width: 100%;
+        min-width: 950px;
+        border-collapse: collapse;
+    }
+
+    .bills-table th {
+        background: #153d2c;
+        color: white;
+        padding: 14px 12px;
+        font-size: 12px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .bills-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #edf1ee;
+        color: #34483b;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .bills-table tbody tr:hover {
+        background: #f8fbf9;
+    }
+
+    .invoice-number {
+        color: #176b45;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .invoice-number:hover {
+        text-decoration: underline;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .status-draft {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-completed {
+        background: #d8f3e3;
+        color: #176b45;
+    }
+
+    .status-void {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .payment-unpaid {
+        color: #b02a37;
+    }
+
+    .payment-partial {
+        color: #946200;
+    }
+
+    .payment-paid {
+        color: #176b45;
+    }
+
+    .view-btn {
+        display: inline-block;
+        background: #e9f5ee;
+        color: #176b45;
+        padding: 7px 11px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 15px;
+        color: #78877d;
+    }
+
+    .empty-state h3 {
+        color: #153d2c;
+        margin-bottom: 8px;
+    }
+
+    @media(max-width: 650px) {
+        .filter-card,
+        .table-card {
+            padding: 14px;
+        }
+
+        .bills-header h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="bills-page">
+
+    <div class="bills-header">
+        <div>
+            <h1>Sales & Billing</h1>
+            <p>Create invoices, manage draft bills and track customer payments.</p>
+        </div>
+
+        <a href="{% url 'bill_create' %}" class="primary-btn">
+            + Create New Bill
+        </a>
+    </div>
+
+    <div class="filter-card">
+        <form method="GET" class="filter-form">
+
+            <div class="filter-field">
+                <label for="search">Search Invoice / Customer</label>
+                <input
+                    type="text"
+                    id="search"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Enter invoice number or customer name"
+                >
+            </div>
+
+            <div class="filter-field">
+                <label for="status">Bill Status</label>
+                <select name="status" id="status">
+                    <option value="">All Statuses</option>
+
+                    {% for value, label in bill_statuses %}
+                        <option value="{{ value }}"
+                            {% if selected_status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="filter-btn">Search</button>
+
+            <a href="{% url 'bill_list' %}" class="reset-btn">Reset</a>
+
+        </form>
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-heading">
+            <h2>All Bills</h2>
+            <span class="table-count">
+                {{ bills|length }} bill(s) found
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="bills-table">
+
+                <thead>
+                    <tr>
+                        <th>Invoice No.</th>
+                        <th>Customer</th>
+                        <th>Bill Date</th>
+                        <th>Bill Total</th>
+                        <th>Received</th>
+                        <th>Balance</th>
+                        <th>Payment Status</th>
+                        <th>Bill Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for bill in bills %}
+
+                    <tr>
+                        <td>
+                            <a href="{% url 'bill_detail' bill.pk %}" class="invoice-number">
+                                {{ bill.number|default:"Pending" }}
+                            </a>
+                        </td>
+
+                        <td>
+                            {{ bill.customer_name|default:"Walk-in Customer" }}
+                        </td>
+
+                        <td>
+                            {{ bill.bill_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            <strong>Rs. {{ bill.total|floatformat:2 }}</strong>
+                        </td>
+
+                        <td>
+                            Rs. {{ bill.amount_paid|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            Rs. {{ bill.balance|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            {% if bill.payment_status == "PAID" %}
+                                <span class="payment-paid">Paid</span>
+                            {% elif bill.payment_status == "PARTIALLY PAID" %}
+                                <span class="payment-partial">Partially Paid</span>
+                            {% elif bill.payment_status == "OVERPAID" %}
+                                <span class="payment-paid">Overpaid</span>
+                            {% else %}
+                                <span class="payment-unpaid">Unpaid</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if bill.status == "DRAFT" %}
+                                <span class="status status-draft">Draft</span>
+                            {% elif bill.status == "COMPLETED" %}
+                                <span class="status status-completed">Completed</span>
+                            {% else %}
+                                <span class="status status-void">{{ bill.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'bill_detail' bill.pk %}" class="view-btn">
+                                View Bill
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="9">
+                            <div class="empty-state">
+                                <h3>No Bills Found</h3>
+                                <p>No bills match your search. Create a new bill to get started.</p>
+                                <a href="{% url 'bill_create' %}" class="primary-btn">
+                                    Create New Bill
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

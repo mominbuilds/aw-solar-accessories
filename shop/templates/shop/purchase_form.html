@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AW Solar Accessories | New Purchase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .purchase-item {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .item-total {
+            font-weight: bold;
+        }
+
+        .grand-total {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .errorlist {
+            color: red;
+        }
+
+        .supplier-section {
+            background: #f5f7fa;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>AW Solar Accessories</h1>
+    <h2>Create New Purchase</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h3>Purchase Information</h3>
+
+        {{ form.non_field_errors }}
+
+        <div class="supplier-section">
+
+            <h3>Supplier Information</h3>
+
+            <p>Select an existing supplier or enter a supplier name manually.</p>
+
+            <p>
+                {{ form.supplier.label_tag }}
+                {{ form.supplier }}
+                {{ form.supplier.errors }}
+            </p>
+
+            <p>
+                {{ form.supplier_name.label_tag }}
+                {{ form.supplier_name }}
+                {{ form.supplier_name.errors }}
+            </p>
+
+        </div>
+
+        <p>
+            {{ form.purchase_date.label_tag }}
+            {{ form.purchase_date }}
+            {{ form.purchase_date.errors }}
+        </p>
+
+        <p>
+            {{ form.notes.label_tag }}
+            {{ form.notes }}
+            {{ form.notes.errors }}
+        </p>
+
+        <hr>
+
+        <h3>Purchase Items</h3>
+
+        <p>Select products and enter their quantities and purchase costs.</p>
+
+        {{ formset.management_form }}
+
+        {{ formset.non_form_errors }}
+
+        <div id="purchase-items">
+
+            {% for item_form in formset %}
+            <div class="purchase-item">
+
+                {{ item_form.as_p }}
+
+                <p class="item-total">
+                    Item Total: Rs. <span class="calculated-total">0.00</span>
+                </p>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <button type="button" id="add-item">
+            + Add Another Product
+        </button>
+
+        <div class="grand-total">
+            Purchase Total: Rs. <span id="grand-total">0.00</span>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Save Purchase as Draft
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'purchase_history' %}">Back to Purchase History</a>
+
+    <br><br>
+
+    <a href="{% url 'supplier_list' %}">Manage Suppliers</a>
+
+    <template id="empty-form-template">
+
+        <div class="purchase-item">
+
+            {{ formset.empty_form.as_p }}
+
+            <p class="item-total">
+                Item Total: Rs. <span class="calculated-total">0.00</span>
+            </p>
+
+        </div>
+
+    </template>
+
+    <script>
+
+        const addButton = document.getElementById("add-item");
+
+        const itemsContainer = document.getElementById("purchase-items");
+
+        const totalForms = document.getElementById("id_items-TOTAL_FORMS");
+
+        const emptyFormTemplate = document.getElementById("empty-form-template");
+
+
+        function calculateTotals() {
+
+            let grandTotal = 0;
+
+            const rows = itemsContainer.querySelectorAll(".purchase-item");
+
+            rows.forEach(function (row) {
+
+                const quantityField = row.querySelector(
+                    'input[name$="-quantity"]'
+                );
+
+                const costField = row.querySelector(
+                    'input[name$="-unit_cost"]'
+                );
+
+                const deleteField = row.querySelector(
+                    'input[type="checkbox"][name$="-DELETE"]'
+                );
+
+                const totalDisplay = row.querySelector(".calculated-total");
+
+                if (!quantityField || !costField || !totalDisplay) {
+                    return;
+                }
+
+                if (deleteField && deleteField.checked) {
+                    totalDisplay.textContent = "0.00";
+                    return;
+                }
+
+                const quantity = parseFloat(quantityField.value) || 0;
+
+                const cost = parseFloat(costField.value) || 0;
+
+                const itemTotal = quantity * cost;
+
+                totalDisplay.textContent = itemTotal.toFixed(2);
+
+                grandTotal += itemTotal;
+
+            });
+
+            document.getElementById("grand-total").textContent =
+                grandTotal.toFixed(2);
+
+        }
+
+
+        addButton.addEventListener("click", function () {
+
+            const formIndex = parseInt(totalForms.value);
+
+            let newForm = emptyFormTemplate.innerHTML;
+
+            newForm = newForm.replaceAll("__prefix__", formIndex);
+
+            itemsContainer.insertAdjacentHTML("beforeend", newForm);
+
+            totalForms.value = formIndex + 1;
+
+            calculateTotals();
+
+        });
+
+
+        itemsContainer.addEventListener("input", calculateTotals);
+
+        itemsContainer.addEventListener("change", calculateTotals);
+
+
+        calculateTotals();
+
+    </script>
+
+</body>
+
+</html>

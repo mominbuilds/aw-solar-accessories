@@ -1,0 +1,983 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Sales History | AW Solar Accessories{% endblock %}
+{% block header_title %}Sales History{% endblock %}
+
+{% block extra_head %}
+<style>
+    .sh-heading {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:15px;
+        margin-bottom:20px;
+    }
+
+    .sh-heading h1 {
+        margin:0 0 5px;
+        font-size:25px;
+        color:#153d2c;
+    }
+
+    .sh-heading p {
+        margin:0;
+        color:#75847b;
+        font-size:13px;
+    }
+
+    .sh-filters {
+        display:grid;
+        grid-template-columns:1.3fr 1fr 1fr auto;
+        align-items:end;
+        gap:13px;
+    }
+
+    .sh-filters .form-group {
+        margin:0;
+    }
+
+    .sh-actions {
+        display:flex;
+        gap:8px;
+    }
+
+    .sh-summary {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:13px;
+        margin:18px 0;
+    }
+
+    .sh-stat {
+        background:#fff;
+        border:1px solid #e3eae5;
+        border-radius:10px;
+        padding:15px;
+    }
+
+    .sh-stat span {
+        display:block;
+        color:#75847b;
+        font-size:12px;
+        margin-bottom:7px;
+    }
+
+    .sh-stat strong {
+        display:block;
+        color:#153d2c;
+        font-size:19px;
+        overflow-wrap:anywhere;
+    }
+
+    .sh-report-header {
+        display:none;
+    }
+
+    .sale-card {
+        background:#fff;
+        border:1px solid #dfe7e1;
+        border-radius:10px;
+        margin-bottom:18px;
+        overflow:hidden;
+        box-shadow:0 2px 10px rgba(20,50,30,.04);
+    }
+
+    .sale-title {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:12px;
+        flex-wrap:wrap;
+        padding:13px 16px;
+        background:#e9f5ee;
+        border-bottom:1px solid #d8e6dc;
+    }
+
+    .sale-title strong {
+        color:#176b45;
+        font-size:15px;
+    }
+
+    .sale-title span {
+        color:#53685b;
+        font-size:12px;
+    }
+
+    .sale-body {
+        padding:15px;
+    }
+
+    .sale-section-title {
+        font-size:12px;
+        font-weight:700;
+        color:#176b45;
+        text-transform:uppercase;
+        letter-spacing:.4px;
+        margin:12px 0 8px;
+        padding-bottom:5px;
+        border-bottom:1px solid #e3eae5;
+    }
+
+    .customer-grid {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .detail-label {
+        display:block;
+        color:#75847b;
+        font-size:10px;
+        margin-bottom:3px;
+    }
+
+    .detail-value {
+        display:block;
+        color:#25352d;
+        font-size:12px;
+        font-weight:600;
+        overflow-wrap:anywhere;
+    }
+
+    .sh-table {
+        width:100%;
+        border-collapse:collapse;
+        font-size:12px;
+    }
+
+    .sh-table th {
+        text-align:left;
+        color:#31523f;
+        background:#f1f6f2;
+        font-size:10px;
+        text-transform:uppercase;
+        letter-spacing:.25px;
+    }
+
+    .sh-table th,
+    .sh-table td {
+        padding:8px;
+        border:1px solid #e2e9e4;
+        vertical-align:top;
+    }
+
+    .sh-table .number {
+        text-align:right;
+        white-space:nowrap;
+    }
+
+    .item-description {
+        display:block;
+        color:#75847b;
+        font-size:10px;
+        margin-top:3px;
+    }
+
+    .sale-bottom {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+        margin-top:13px;
+    }
+
+    .totals-table {
+        width:100%;
+        border-collapse:collapse;
+        font-size:12px;
+    }
+
+    .totals-table td {
+        padding:5px 7px;
+        border-bottom:1px solid #edf0ed;
+    }
+
+    .totals-table td:last-child {
+        text-align:right;
+        font-weight:600;
+        white-space:nowrap;
+    }
+
+    .totals-table .grand-total td {
+        color:#176b45;
+        font-size:14px;
+        font-weight:800;
+        border-top:2px solid #176b45;
+    }
+
+    .payment-status {
+        display:inline-block;
+        padding:4px 8px;
+        border-radius:5px;
+        background:#e9f5ee;
+        color:#176b45;
+        font-weight:700;
+        font-size:10px;
+    }
+
+    .sale-notes {
+        margin-top:10px;
+        padding:9px;
+        background:#f7f9f7;
+        border-left:3px solid #176b45;
+        font-size:11px;
+    }
+
+    .sh-empty {
+        text-align:center;
+        padding:35px 15px;
+        color:#75847b;
+    }
+
+    @media(max-width:850px) {
+        .sh-filters {
+            grid-template-columns:repeat(2,minmax(0,1fr));
+        }
+
+        .sh-summary {
+            grid-template-columns:repeat(2,minmax(0,1fr));
+        }
+
+        .customer-grid {
+            grid-template-columns:repeat(2,minmax(0,1fr));
+        }
+    }
+
+    @page {
+        size:A4 landscape;
+        margin:9mm;
+    }
+
+    .sh-print-filters {
+        display:none;
+    }
+
+    @page {
+        size:A4 landscape;
+        margin:9mm;
+    }
+
+    @media print {
+        /* Override shared document-only print visibility */
+        body * {
+            visibility: visible !important;
+        }
+
+        html, body {
+            background:#fff !important;
+            color:#25352d !important;
+            width:auto !important;
+            height:auto !important;
+            overflow:visible !important;
+        }
+
+        .sidebar,
+        .topbar,
+        .no-print,
+        .messages,
+        .sh-filters,
+        .filter-card,
+        .sh-report-header {
+            display:none !important;
+        }
+
+        .app-layout,
+        .main-area,
+        .page-container {
+            display:block !important;
+            position:static !important;
+            width:auto !important;
+            max-width:none !important;
+            margin:0 !important;
+            padding:0 !important;
+            overflow:visible !important;
+        }
+
+        .sh-heading {
+            display:flex !important;
+            visibility:visible !important;
+            margin-bottom:20px !important;
+        }
+
+        .sh-heading h1 {
+            font-size:25px !important;
+            color:#153d2c !important;
+        }
+
+        .sh-heading p {
+            font-size:13px !important;
+            color:#75847b !important;
+        }
+
+        .sh-print-filters {
+            display:block !important;
+            margin:0 0 18px;
+            padding:11px 14px;
+            background:#f1f6f2 !important;
+            border:1px solid #dfe7e1;
+            border-radius:8px;
+            color:#25352d !important;
+            font-size:12px;
+            -webkit-print-color-adjust:exact;
+            print-color-adjust:exact;
+        }
+
+        .sh-summary {
+            display:grid !important;
+            grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+        }
+
+        .sh-stat {
+            break-inside:avoid;
+            box-shadow:none !important;
+            -webkit-print-color-adjust:exact;
+            print-color-adjust:exact;
+        }
+
+        .sale-card {
+            display:block !important;
+            visibility:visible !important;
+            overflow:visible !important;
+            box-shadow:none !important;
+            break-inside:auto;
+            page-break-inside:auto;
+            -webkit-print-color-adjust:exact;
+            print-color-adjust:exact;
+        }
+
+        .sale-title {
+            display:flex !important;
+            background:#e9f5ee !important;
+            -webkit-print-color-adjust:exact;
+            print-color-adjust:exact;
+        }
+
+        .sale-title strong {
+            color:#176b45 !important;
+        }
+
+        .sale-title span {
+            color:#53685b !important;
+        }
+
+        .sale-section-title {
+            color:#176b45 !important;
+        }
+
+        .sh-table {
+            width:100% !important;
+            border-collapse:collapse !important;
+        }
+
+        .sh-table thead {
+            display:table-header-group !important;
+        }
+
+        .sh-table tbody {
+            display:table-row-group !important;
+        }
+
+        .sh-table tr {
+            break-inside:avoid;
+            page-break-inside:avoid;
+        }
+
+        .sh-table th {
+            background:#f1f6f2 !important;
+            -webkit-print-color-adjust:exact;
+            print-color-adjust:exact;
+        }
+
+        .payment-status {
+            background:#e9f5ee !important;
+            -webkit-print-color-adjust:exact;
+            print-color-adjust:exact;
+        }
+
+        .sale-notes {
+            background:#f7f9f7 !important;
+            -webkit-print-color-adjust:exact;
+            print-color-adjust:exact;
+        }
+
+        .sh-empty {
+            display:block !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<style>
+@media print {
+    body * {
+        visibility: visible !important;
+    }
+
+    .sh-print-filters {
+        display: block !important;
+        visibility: visible !important;
+    }
+}
+</style>
+<style>
+.sh-compact-print {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 7mm;
+    }
+
+    .sh-heading,
+    .sh-print-filters,
+    .sh-summary,
+    .sh-report-header,
+    .sh-empty,
+    .sale-card {
+        display: none !important;
+    }
+
+    .sh-compact-print {
+        display: block !important;
+        width: 100% !important;
+        color: #202a25 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9.5pt !important;
+    }
+
+    .sh-compact-bill {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 3mm;
+        padding: 2.5mm 2.8mm;
+        border: 1px solid #cbd6cf;
+        border-radius: 2mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background: #fff !important;
+    }
+
+    .sh-compact-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8mm;
+        padding-bottom: 1.5mm;
+        margin-bottom: 1.5mm;
+        border-bottom: 1px solid #d7e0da;
+        font-size: 10pt;
+    }
+
+    .sh-compact-invoice {
+        font-weight: 700;
+        color: #176b45 !important;
+        font-size: 11pt;
+    }
+
+    .sh-compact-date {
+        text-align: right;
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    .sh-compact-customer {
+        margin-bottom: 1.5mm;
+        font-size: 9.5pt;
+        line-height: 1.35;
+    }
+
+    .sh-compact-customer-name {
+        margin-bottom: 1mm;
+        font-weight: 700;
+    }
+
+    .sh-compact-contact {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(35mm, 1fr);
+        gap: 4mm;
+        align-items: start;
+    }
+
+    .sh-compact-contact > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .sh-compact-label {
+        font-weight: 700;
+        color: #43574b !important;
+    }
+
+    .sh-compact-details {
+        display: grid;
+        grid-template-columns: minmax(0, 2.15fr) minmax(48mm, 1fr);
+        gap: 4mm;
+        align-items: start;
+    }
+
+    .sh-compact-products {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 9pt;
+    }
+
+    .sh-compact-products th {
+        padding: 1.2mm 1mm;
+        text-align: left;
+        background: #edf3ef !important;
+        border-bottom: 1px solid #cbd6cf;
+        color: #244b36 !important;
+        font-weight: 700;
+    }
+
+    .sh-compact-products td {
+        padding: 1.2mm 1mm;
+        border-bottom: 1px solid #e5eae6;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    .sh-compact-products th:first-child { width: 56%; }
+    .sh-compact-products th:nth-child(2) {
+        width: 15%;
+        text-align: center;
+    }
+    .sh-compact-products th:nth-child(3) {
+        width: 29%;
+        text-align: right;
+    }
+
+    .sh-compact-products td:nth-child(2) {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .sh-compact-products td:nth-child(3) {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .sh-compact-financial {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+    }
+
+    .sh-compact-financial td {
+        padding: 2mm 1.5mm;
+        border-bottom: 1px solid #e1e7e3;
+        vertical-align: middle;
+    }
+
+    .sh-compact-financial td:last-child {
+        text-align: right;
+        white-space: nowrap;
+        font-weight: 700;
+    }
+
+    .sh-compact-financial tr:first-child {
+        background: #edf5ef !important;
+        color: #176b45 !important;
+    }
+
+    .sh-compact-financial tr:last-child {
+        background: #f5f2e9 !important;
+        font-weight: 700;
+    }
+
+    .sh-compact-empty {
+        padding: 3mm;
+        border: 1px solid #ddd;
+        text-align: center;
+        font-size: 10pt;
+    }
+
+    .sh-compact-print,
+    .sh-compact-print * {
+        visibility: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+</style>
+
+<div class="sh-heading">
+    <div>
+        <h1>Sales History</h1>
+        <p>Complete records of completed sales and their payments.</p>
+    </div>
+
+    <button type="button" class="btn btn-primary no-print"
+            onclick="window.print()">
+        Print Sales History
+    </button>
+</div>
+
+<div class="sh-print-filters">
+    <strong>Sales History Filters</strong>
+    &nbsp; | &nbsp;
+    <strong>Start Date:</strong>
+    {{ start_date|default:"All available dates" }}
+    &nbsp; | &nbsp;
+    <strong>End Date:</strong>
+    {{ end_date|default:"Present" }}
+    {% if search %}
+        &nbsp; | &nbsp;
+        <strong>Search:</strong> {{ search }}
+    {% endif %}
+</div>
+
+<div class="card filter-card no-print">
+    <form method="get">
+        <div class="sh-filters">
+
+            <div class="form-group">
+                <label for="search">Search Invoice / Customer</label>
+                <input type="text" id="search" name="search"
+                       value="{{ search }}"
+                       placeholder="Invoice, customer or phone">
+            </div>
+
+            <div class="form-group">
+                <label for="start_date">Start Date</label>
+                <input type="date" id="start_date" name="start_date"
+                       value="{{ start_date }}">
+            </div>
+
+            <div class="form-group">
+                <label for="end_date">End Date</label>
+                <input type="date" id="end_date" name="end_date"
+                       value="{{ end_date }}">
+            </div>
+
+            <div class="sh-actions">
+                <button type="submit" class="btn btn-primary">
+                    Apply
+                </button>
+                <a href="{% url 'sales_history' %}"
+                   class="btn btn-secondary">Clear</a>
+            </div>
+        </div>
+
+        {% if date_error %}
+            <p style="color:#b02a37;margin-top:10px;">
+                {{ date_error }}
+            </p>
+        {% endif %}
+    </form>
+</div>
+
+<div class="sh-report-header">
+    <h1>AW SOLAR ACCESSORIES</h1>
+    <p>SALES HISTORY LEDGER</p>
+    <p><strong>Selected Report Period:</strong> {{ period_label }}</p>
+    {% if search %}
+        <p><strong>Search Filter:</strong> {{ search }}</p>
+    {% endif %}
+    <p>Report generated: {% now "d M Y, h:i A" %}</p>
+</div>
+
+<div class="sh-summary">
+    <div class="sh-stat">
+        <span>Number of Completed Sales</span>
+        <strong>{{ total_transactions }}</strong>
+    </div>
+    <div class="sh-stat">
+        <span>Total Sales Amount</span>
+        <strong>Rs. {{ total_sales|floatformat:2 }}</strong>
+    </div>
+    <div class="sh-stat">
+        <span>Total Cash / By Hand Received</span>
+        <strong>Rs. {{ total_cash_received|floatformat:2 }}</strong>
+    </div>
+    <div class="sh-stat">
+        <span>Total Online Received</span>
+        <strong>Rs. {{ total_online_received|floatformat:2 }}</strong>
+    </div>
+    <div class="sh-stat">
+        <span>Total Amount Received</span>
+        <strong>Rs. {{ total_received|floatformat:2 }}</strong>
+    </div>
+    <div class="sh-stat">
+        <span>Total Outstanding Balance</span>
+        <strong>Rs. {{ total_balance|floatformat:2 }}</strong>
+    </div>
+</div>
+
+<div class="sh-compact-print">
+
+    {% for bill in bills %}
+    <article class="sh-compact-bill">
+
+        <div class="sh-compact-top">
+            <span class="sh-compact-invoice">
+                {{ bill.number|default:"Unnumbered" }}
+            </span>
+            <span class="sh-compact-date">
+                {{ bill.bill_date|date:"d M Y, h:i A" }}
+            </span>
+        </div>
+
+        <div class="sh-compact-customer">
+            <div class="sh-compact-customer-name">
+                Customer: {{ bill.customer_name|default:"Walk-in Customer" }}
+            </div>
+
+            <div class="sh-compact-contact">
+                <div>
+                    <span class="sh-compact-label">Address:</span>
+                    {{ bill.customer_address|default:"Not provided" }}
+                </div>
+                <div>
+                    <span class="sh-compact-label">Phone:</span>
+                    {{ bill.customer_phone|default:"Not provided" }}
+                </div>
+            </div>
+        </div>
+
+        <div class="sh-compact-details">
+            <div>
+                <table class="sh-compact-products">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in bill.items.all %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>{{ item.quantity|floatformat:2 }}</td>
+                            <td>Rs. {{ item.line_total|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3">No product details recorded.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+                <table class="sh-compact-financial">
+                    <tr>
+                        <td>Final Sale</td>
+                        <td>Rs. {{ bill.total|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>Received</td>
+                        <td>Rs. {{ bill.amount_paid|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>Remaining</td>
+                        <td>Rs. {{ bill.balance|floatformat:2 }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </article>
+    {% empty %}
+    <div class="sh-compact-empty">
+        No completed sales found for the selected filters.
+    </div>
+    {% endfor %}
+
+</div>
+{% for bill in bills %}
+<article class="sale-card">
+
+    <div class="sale-title">
+        <strong>INVOICE: {{ bill.number|default:"Unnumbered" }}</strong>
+        <span>
+            Sale Date: {{ bill.bill_date|date:"d M Y, h:i A" }}
+        </span>
+    </div>
+
+    <div class="sale-body">
+
+        <div class="sale-section-title">Customer Information</div>
+
+        <div class="customer-grid">
+            <div>
+                <span class="detail-label">Customer Name</span>
+                <span class="detail-value">
+                    {{ bill.customer_name|default:"Walk-in Customer" }}
+                </span>
+            </div>
+            <div>
+                <span class="detail-label">Phone Number</span>
+                <span class="detail-value">
+                    {{ bill.customer_phone|default:"Not provided" }}
+                </span>
+            </div>
+            <div>
+                <span class="detail-label">Address</span>
+                <span class="detail-value">
+                    {{ bill.customer_address|default:"Not provided" }}
+                </span>
+            </div>
+        </div>
+
+        <div class="sale-section-title">Products Sold</div>
+
+        <table class="sh-table">
+            <thead>
+                <tr>
+                    <th style="width:29%">Product</th>
+                    <th>SKU</th>
+                    <th class="number">Quantity</th>
+                    <th class="number">Unit Price</th>
+                    <th class="number">Line Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in bill.items.all %}
+                <tr>
+                    <td>
+                        <strong>{{ item.product_name }}</strong>
+                        {% if item.description %}
+                            <span class="item-description">
+                                {{ item.description }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.sku|default:"?" }}</td>
+                    <td class="number">{{ item.quantity|floatformat:2 }}</td>
+                    <td class="number">
+                        Rs. {{ item.unit_price|floatformat:2 }}
+                    </td>
+                    <td class="number">
+                        Rs. {{ item.line_total|floatformat:2 }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No product details recorded.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="sale-bottom">
+
+            <div>
+                <div class="sale-section-title">Payment Records</div>
+
+                <table class="sh-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Method / Service</th>
+                            <th>Account / Reference</th>
+                            <th class="number">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payment in bill.payments.all %}
+                        <tr>
+                            <td>
+                                {{ payment.payment_date|date:"d M Y, h:i A" }}
+                            </td>
+                            <td>
+                                {% if payment.payment_method == "CASH" %}
+                                    Cash / By Hand
+                                {% else %}
+                                    Online
+                                    <br>
+                                    {{ payment.service_name|default:"Online Service" }}
+                                {% endif %}
+                                {% if payment.notes %}
+                                    <span class="item-description">
+                                        {{ payment.notes }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if payment.payment_method == "ONLINE" %}
+                                    {% if payment.paid_from_account %}
+                                        From: {{ payment.paid_from_account }}
+                                    {% endif %}
+                                    {% if payment.transaction_reference %}
+                                        <br>Ref: {{ payment.transaction_reference }}
+                                    {% endif %}
+                                {% else %}
+                                    ?
+                                {% endif %}
+                            </td>
+                            <td class="number">
+                                Rs. {{ payment.amount|floatformat:2 }}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">No payments recorded.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+                <div class="sale-section-title">Sale Summary</div>
+
+                <table class="totals-table">
+                    <tr>
+                        <td>Subtotal</td>
+                        <td>Rs. {{ bill.subtotal|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>Discount</td>
+                        <td>Rs. {{ bill.discount_amount|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>Tax</td>
+                        <td>Rs. {{ bill.tax_amount|floatformat:2 }}</td>
+                    </tr>
+                    <tr class="grand-total">
+                        <td>Final Sale Amount</td>
+                        <td>Rs. {{ bill.total|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>Total Received</td>
+                        <td>Rs. {{ bill.amount_paid|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>Remaining Balance</td>
+                        <td>Rs. {{ bill.balance|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>Payment Status</td>
+                        <td>
+                            <span class="payment-status">
+                                {{ bill.payment_status }}
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+        {% if bill.notes %}
+        <div class="sale-notes">
+            <strong>Sale Notes:</strong> {{ bill.notes }}
+        </div>
+        {% endif %}
+
+    </div>
+</article>
+{% empty %}
+<div class="card sh-empty">
+    <h3>No Completed Sales Found</h3>
+    <p>No sales match the selected filters.</p>
+</div>
+{% endfor %}
+
+{% endblock %}
